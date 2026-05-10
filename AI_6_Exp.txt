@@ -1,0 +1,743 @@
+# AI Chatbot using Python — Line by Line Explanation
+
+# Aim of Program
+
+This program creates a simple **AI-based Tech Support Chatbot** using:
+
+* Python
+* Regular Expressions (`re`)
+* Dictionary Knowledge Base
+
+The chatbot:
+
+* Takes user queries
+* Matches keywords
+* Gives predefined responses
+
+---
+
+# What is a Chatbot?
+
+A chatbot is a software program that:
+
+* Simulates human conversation
+* Responds automatically to user queries
+
+Used in:
+
+* Customer support
+* Banking
+* E-commerce
+* Help desks
+
+---
+
+# 1. Import Regular Expression Module
+
+```python id="m1jlzj"
+import re
+```
+
+### Explanation:
+
+* `re` module stands for Regular Expressions.
+* Used for pattern matching.
+
+Example:
+
+* Detect words like:
+
+  * hello
+  * refund
+  * payment
+
+### Examiner Explanation:
+
+“Regular expression module is used to match user input patterns.”
+
+---
+
+# 2. Knowledge Base Dictionary
+
+```python id="p1jlzk"
+responses = {
+```
+
+### Explanation:
+
+* Dictionary stores:
+
+  * patterns
+  * chatbot replies
+
+Format:
+
+```python id="s1jlzl"
+'pattern': 'response'
+```
+
+---
+
+# Greeting Response
+
+```python id="v1jlzm"
+'hello|hi|hey':
+```
+
+### Explanation:
+
+* `|` means OR operator in regex.
+* Matches:
+
+  * hello
+  * hi
+  * hey
+
+---
+
+```python id="y1jlzn"
+'Hello! Welcome to TechSupport Bot.\n'
+'How can I help you today?',
+```
+
+### Explanation:
+
+* Chatbot reply for greeting.
+
+---
+
+# Pricing Query
+
+```python id="22jlzo"
+'price|cost|plan|subscription':
+```
+
+### Explanation:
+
+* Matches pricing-related words.
+
+---
+
+```python id="52jlzp"
+'We offer three plans:\n'
+```
+
+### Explanation:
+
+* `\n` means new line.
+
+---
+
+```python id="82jlzq"
+'1. Basic Plan  : $9 per month\n'
+```
+
+### Explanation:
+
+* Displays plan information.
+
+---
+
+# Refund Query
+
+```python id="b2jlzr"
+'refund|money back':
+```
+
+### Explanation:
+
+* Matches refund-related queries.
+
+---
+
+```python id="e2jlzs"
+'You can request a refund within 7 days of purchase.\n'
+```
+
+### Explanation:
+
+* Refund policy response.
+
+---
+
+# Cancellation Query
+
+```python id="h2jlzt"
+'cancel|unsubscribe':
+```
+
+### Explanation:
+
+* Matches cancellation requests.
+
+---
+
+```python id="k2jlzu"
+'Please provide your registered email to continue.',
+```
+
+### Explanation:
+
+* Asks for user email.
+
+---
+
+# Feature Query
+
+```python id="n2jlzv"
+'feature|features|services':
+```
+
+### Explanation:
+
+* Matches service-related questions.
+
+---
+
+```python id="q2jlzw"
+'- Cloud Storage\n'
+```
+
+### Explanation:
+
+* Lists company services.
+
+---
+
+# Problem Query
+
+```python id="t2jlzx"
+'problem|issue|error|bug':
+```
+
+### Explanation:
+
+* Matches technical issue queries.
+
+---
+
+```python id="w2jlzy"
+'Please describe your issue in detail.\n'
+```
+
+### Explanation:
+
+* Requests detailed problem description.
+
+---
+
+# Internet Problem Query
+
+```python id="z2jlzz"
+'internet|network|wifi':
+```
+
+### Explanation:
+
+* Matches internet-related issues.
+
+---
+
+```python id="23jm00"
+'Please restart your router and check the network cable.\n'
+```
+
+### Explanation:
+
+* Gives troubleshooting steps.
+
+---
+
+# Slow System Query
+
+```python id="53jm01"
+'slow|hanging|lag':
+```
+
+### Explanation:
+
+* Matches performance issues.
+
+---
+
+```python id="83jm02"
+'Your system may be running slowly due to low memory.\n'
+```
+
+### Explanation:
+
+* Gives solution for slow system.
+
+---
+
+# Printer Query
+
+```python id="b3jm03"
+'printer':
+```
+
+### Explanation:
+
+* Matches printer problems.
+
+---
+
+```python id="e3jm04"
+'Please check printer connection, paper availability,\n'
+```
+
+### Explanation:
+
+* Printer troubleshooting reply.
+
+---
+
+# Keyboard or Mouse Query
+
+```python id="h3jm05"
+'keyboard|mouse':
+```
+
+### Explanation:
+
+* Matches hardware device issues.
+
+---
+
+```python id="k3jm06"
+'Please reconnect the device or replace the battery.\n'
+```
+
+### Explanation:
+
+* Suggests troubleshooting steps.
+
+---
+
+# Password Query
+
+```python id="n3jm07"
+'password|login':
+```
+
+### Explanation:
+
+* Matches login issues.
+
+---
+
+```python id="q3jm08"
+'Please click on "Forgot Password" to reset your password.',
+```
+
+### Explanation:
+
+* Password reset instruction.
+
+---
+
+# Payment Query
+
+```python id="t3jm09"
+'payment|transaction':
+```
+
+### Explanation:
+
+* Matches payment issues.
+
+---
+
+```python id="w3jm10"
+'Your payment may take a few minutes to process.\n'
+```
+
+### Explanation:
+
+* Payment processing message.
+
+---
+
+# Delivery Query
+
+```python id="z3jm11"
+'delivery|shipping':
+```
+
+### Explanation:
+
+* Matches delivery-related questions.
+
+---
+
+```python id="24jm12"
+'Your order will be delivered within 3 to 5 working days.',
+```
+
+### Explanation:
+
+* Delivery information.
+
+---
+
+# Human Support Query
+
+```python id="54jm13"
+'human|agent|representative':
+```
+
+### Explanation:
+
+* Matches human support requests.
+
+---
+
+```python id="84jm14"
+'Connecting you to a human support agent.\n'
+```
+
+### Explanation:
+
+* Transfers to support agent.
+
+---
+
+# Help Query
+
+```python id="b4jm15"
+'help':
+```
+
+### Explanation:
+
+* Matches help requests.
+
+---
+
+```python id="e4jm16"
+'You can ask about:\n'
+```
+
+### Explanation:
+
+* Displays available chatbot topics.
+
+---
+
+# Thank You Query
+
+```python id="h4jm17"
+'thank|thanks':
+```
+
+### Explanation:
+
+* Matches gratitude words.
+
+---
+
+```python id="k4jm18"
+'You are welcome!\n'
+```
+
+### Explanation:
+
+* Polite chatbot reply.
+
+---
+
+# Exit Query
+
+```python id="n4jm19"
+'bye|goodbye|exit':
+```
+
+### Explanation:
+
+* Matches exit words.
+
+---
+
+```python id="q4jm20"
+'Thank you for contacting TechSupport Bot.\n'
+```
+
+### Explanation:
+
+* Goodbye message.
+
+---
+
+# 3. Function to Get Response
+
+```python id="t4jm21"
+def get_response(user_input):
+```
+
+### Explanation:
+
+* Function generates chatbot reply.
+
+Parameter:
+
+* `user_input` → user message
+
+---
+
+# Convert Input to Lowercase
+
+```python id="w4jm22"
+user_input = user_input.lower().strip()
+```
+
+### Explanation:
+
+* Converts input into lowercase.
+* Removes extra spaces.
+
+Example:
+
+```python id="z4jm23"
+" Hello "
+```
+
+becomes
+
+```python id="25jm24"
+"hello"
+```
+
+---
+
+# Traverse Dictionary
+
+```python id="55jm25"
+for pattern, reply in responses.items():
+```
+
+### Explanation:
+
+* Loops through all patterns and replies.
+
+---
+
+# Pattern Matching
+
+```python id="85jm26"
+if re.search(pattern, user_input):
+```
+
+### Explanation:
+
+* Searches pattern inside user input.
+
+Example:
+If user types:
+
+```python id="b5jm27"
+I need refund
+```
+
+Pattern matched:
+
+```python id="e5jm28"
+refund
+```
+
+---
+
+```python id="h5jm29"
+return reply
+```
+
+### Explanation:
+
+* Returns matched response.
+
+---
+
+# Default Response
+
+```python id="k5jm30"
+return "Sorry! I did not understand your query.\nPlease type 'help' for available options."
+```
+
+### Explanation:
+
+* Executes when no pattern matches.
+
+---
+
+# 4. Main Chatbot Function
+
+```python id="n5jm31"
+def chatbot():
+```
+
+### Explanation:
+
+* Main chatbot function.
+
+---
+
+# Chatbot Header
+
+```python id="q5jm32"
+print("=====================================")
+```
+
+### Explanation:
+
+* Prints chatbot design line.
+
+---
+
+```python id="t5jm33"
+print("        TECH SUPPORT CHATBOT")
+```
+
+### Explanation:
+
+* Displays chatbot title.
+
+---
+
+```python id="w5jm34"
+print("Type 'bye' to exit the chatbot.\n")
+```
+
+### Explanation:
+
+* Gives exit instruction.
+
+---
+
+# Infinite Chat Loop
+
+```python id="z5jm35"
+while True:
+```
+
+### Explanation:
+
+* Keeps chatbot running continuously.
+
+---
+
+# Take User Input
+
+```python id="26jm36"
+user_input = input("You: ")
+```
+
+### Explanation:
+
+* Takes message from user.
+
+---
+
+# Generate Response
+
+```python id="56jm37"
+response = get_response(user_input)
+```
+
+### Explanation:
+
+* Calls response function.
+
+---
+
+# Print Bot Reply
+
+```python id="86jm38"
+print("\nBot:", response, "\n")
+```
+
+### Explanation:
+
+* Displays chatbot response.
+
+---
+
+# Exit Condition
+
+```python id="b6jm39"
+if re.search(r'bye|goodbye|exit', user_input.lower()):
+```
+
+### Explanation:
+
+* Checks exit keywords.
+
+`r` means raw string.
+
+---
+
+```python id="e6jm40"
+break
+```
+
+### Explanation:
+
+* Stops chatbot loop.
+
+---
+
+# 5. Driver Code
+
+```python id="h6jm41"
+chatbot()
+```
+
+### Explanation:
+
+* Starts chatbot program.
+
+---
+
+# Important Viva Questions
+
+## What is a Chatbot?
+
+A chatbot is a software program that communicates automatically with users.
+
+---
+
+## What is Regular Expression?
+
+Regular expression is used for pattern matching in strings.
+
+---
+
+## What data structure is used here?
+
+Dictionary is used as knowledge base.
+
+---
+
+## Why lower() is used?
+
+To make matching case-insensitive.
+
+---
+
+## What is the use of re.search()?
+
+It searches matching pattern inside user input.
+
+---
+
+# Time Complexity
+
+If:
+
+* `n` = number of patterns
+
+Worst case:
+
+[
+O(n)
+]
+
+O(n)

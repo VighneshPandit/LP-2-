@@ -1,0 +1,845 @@
+# A* Algorithm for N-Queen Problem — Line by Line Explanation
+
+# Aim of Program
+
+This program solves the **N-Queen Problem** using the **A* Search Algorithm**.
+
+The goal is to place `N` queens on an `N × N` chessboard such that:
+
+* No two queens attack each other.
+
+---
+
+# What is N-Queen Problem?
+
+In chess:
+
+* Queen can move:
+
+  * Horizontally
+  * Vertically
+  * Diagonally
+
+So no two queens should be:
+
+* In same row
+* In same column
+* In same diagonal
+
+---
+
+# What is A* Algorithm?
+
+A* is a searching algorithm that selects best state using:
+
+[
+f(n)=g(n)+h(n)
+]
+
+Where:
+
+* `g(n)` = cost from start
+* `h(n)` = heuristic value
+* `f(n)` = total cost
+
+f(n)=g(n)+h(n)
+
+---
+
+# 1. Node Class
+
+```python id="8xyj2q"
+class Node:
+```
+
+### Explanation:
+
+* Node class stores information about current board state.
+
+---
+
+# Constructor Function
+
+```python id="t7jbme"
+def __init__(self, board, row, g_cost):
+```
+
+### Explanation:
+
+* Constructor initializes node values.
+
+Parameters:
+
+* `board` → current chessboard
+* `row` → current row number
+* `g_cost` → cost from start
+
+---
+
+```python id="c7md6g"
+self.board = board
+```
+
+### Explanation:
+
+* Stores current board configuration.
+
+---
+
+```python id="0vww1u"
+self.row = row
+```
+
+### Explanation:
+
+* Stores current row where next queen will be placed.
+
+---
+
+```python id="5onjlwm"
+self.g = g_cost
+```
+
+### Explanation:
+
+* Cost from initial state.
+
+---
+
+```python id="lprx6r"
+self.h = self.heuristic()
+```
+
+### Explanation:
+
+* Calls heuristic function.
+* Calculates attacking queens.
+
+---
+
+```python id="a6jlwm"
+self.f = self.g + self.h
+```
+
+### Explanation:
+
+* Total evaluation cost.
+
+[
+f(n)=g(n)+h(n)
+]
+
+f(n)=g(n)+h(n)
+
+---
+
+# 2. Heuristic Function
+
+```python id="p5s6c0"
+def heuristic(self):
+```
+
+### Explanation:
+
+* Calculates number of attacking queens.
+
+---
+
+```python id="3s3yeq"
+attacks = 0
+```
+
+### Explanation:
+
+* Stores attack count.
+
+---
+
+```python id="mdx3u5"
+n = len(self.board)
+```
+
+### Explanation:
+
+* Gets size of board.
+
+---
+
+```python id="5gl7u2"
+positions = []
+```
+
+### Explanation:
+
+* Stores positions of queens.
+
+---
+
+# Find Queen Positions
+
+```python id="sjlwmh"
+for i in range(n):
+    for j in range(n):
+```
+
+### Explanation:
+
+* Traverses all cells.
+
+---
+
+```python id="prm4cl"
+if self.board[i][j] == 1:
+```
+
+### Explanation:
+
+* Checks queen exists.
+
+---
+
+```python id="25jlwm"
+positions.append((i, j))
+```
+
+### Explanation:
+
+* Stores queen position.
+
+Example:
+
+```python id="m0a39v"
+(0,2)
+```
+
+means queen at row 0 and column 2.
+
+---
+
+# Compare All Queens
+
+```python id="g31snr"
+for i in range(len(positions)):
+```
+
+### Explanation:
+
+* Selects first queen.
+
+---
+
+```python id="kjjlwm"
+for j in range(i + 1, len(positions)):
+```
+
+### Explanation:
+
+* Selects second queen.
+
+---
+
+```python id="tjlwm7"
+r1, c1 = positions[i]
+r2, c2 = positions[j]
+```
+
+### Explanation:
+
+* Gets positions of two queens.
+
+---
+
+# Same Column Check
+
+```python id="u5f85l"
+if c1 == c2:
+```
+
+### Explanation:
+
+* Queens attack vertically.
+
+---
+
+```python id="gnjlwm"
+attacks += 1
+```
+
+### Explanation:
+
+* Increases attack count.
+
+---
+
+# Diagonal Check
+
+```python id="kh3u8k"
+if abs(r1 - r2) == abs(c1 - c2):
+```
+
+### Explanation:
+
+* Checks diagonal attack condition.
+
+Diagonal formula:
+
+[
+|r_1-r_2|=|c_1-c_2|
+]
+
+|r_1-r_2|=|c_1-c_2|
+
+---
+
+```python id="jlwm4p"
+attacks += 1
+```
+
+### Explanation:
+
+* Adds attack count.
+
+---
+
+```python id="rjlwm9"
+return attacks
+```
+
+### Explanation:
+
+* Returns heuristic value.
+
+Lower heuristic is better.
+
+---
+
+# 3. isSafe Function
+
+```python id="wjlwm1"
+def isSafe(board, row, col, n):
+```
+
+### Explanation:
+
+* Checks whether queen can be safely placed.
+
+---
+
+# Column Check
+
+```python id="jlwmj3"
+for i in range(row):
+```
+
+### Explanation:
+
+* Checks upper rows only.
+
+---
+
+```python id="jlwmq8"
+if board[i][col] == 1:
+```
+
+### Explanation:
+
+* If queen already exists in same column.
+
+---
+
+```python id="fjlwm7"
+return False
+```
+
+### Explanation:
+
+* Position unsafe.
+
+---
+
+# Left Diagonal Check
+
+```python id="2jlwm0"
+i = row
+j = col
+```
+
+### Explanation:
+
+* Starts from current position.
+
+---
+
+```python id="djlwm2"
+while i >= 0 and j >= 0:
+```
+
+### Explanation:
+
+* Moves upper-left diagonal.
+
+---
+
+```python id="hjlwm8"
+if board[i][j] == 1:
+```
+
+### Explanation:
+
+* Queen found in diagonal.
+
+---
+
+```python id="ljlwm3"
+i -= 1
+j -= 1
+```
+
+### Explanation:
+
+* Moves diagonally upward-left.
+
+---
+
+# Right Diagonal Check
+
+```python id="kjlwm5"
+i = row
+j = col
+```
+
+### Explanation:
+
+* Reset position.
+
+---
+
+```python id="pjlwm4"
+while i >= 0 and j < n:
+```
+
+### Explanation:
+
+* Moves upper-right diagonal.
+
+---
+
+```python id="tjlwm0"
+i -= 1
+j += 1
+```
+
+### Explanation:
+
+* Moves diagonally upward-right.
+
+---
+
+```python id="vjlwm1"
+return True
+```
+
+### Explanation:
+
+* Position is safe.
+
+---
+
+# 4. A* N-Queen Function
+
+```python id="xjlwm2"
+def AStar_NQueen(n):
+```
+
+### Explanation:
+
+* Main A* search function.
+
+---
+
+```python id="zjlwm3"
+open_list = []
+```
+
+### Explanation:
+
+* Stores states to explore.
+
+---
+
+# Create Empty Board
+
+```python id="bjlwm6"
+board = [[0 for i in range(n)] for j in range(n)]
+```
+
+### Explanation:
+
+* Creates empty chessboard.
+
+Example for 4 queens:
+
+```python id="djlwm9"
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+```
+
+---
+
+# Create Start Node
+
+```python id="gjlwm2"
+start = Node(board, 0, 0)
+```
+
+### Explanation:
+
+* Creates initial node.
+
+* Empty board
+
+* Row = 0
+
+* Cost = 0
+
+---
+
+```python id="jjlwm1"
+open_list.append(start)
+```
+
+### Explanation:
+
+* Adds start node into open list.
+
+---
+
+# Main Loop
+
+```python id="mjlwm5"
+while open_list:
+```
+
+### Explanation:
+
+* Runs until solution found.
+
+---
+
+# Sort According to f Value
+
+```python id="qjlwm8"
+open_list.sort(key=lambda x: x.f)
+```
+
+### Explanation:
+
+* Sorts nodes based on minimum total cost.
+
+Smallest `f` value gets highest priority.
+
+---
+
+```python id="ujlwm4"
+current = open_list.pop(0)
+```
+
+### Explanation:
+
+* Removes best node.
+
+---
+
+# Goal Check
+
+```python id="yjlwm7"
+if current.row == n and current.h == 0:
+```
+
+### Explanation:
+
+* Solution found when:
+
+  * All queens placed
+  * No attacks
+
+---
+
+```python id="3jlwm5"
+return current.board
+```
+
+### Explanation:
+
+* Returns solved board.
+
+---
+
+# Generate Child States
+
+```python id="7jlwm1"
+if current.row < n:
+```
+
+### Explanation:
+
+* If rows still remaining.
+
+---
+
+```python id="9jlwm2"
+for col in range(n):
+```
+
+### Explanation:
+
+* Tries placing queen in every column.
+
+---
+
+```python id="bjlwm3"
+if isSafe(current.board, current.row, col, n):
+```
+
+### Explanation:
+
+* Checks safe placement.
+
+---
+
+# Copy Board
+
+```python id="ejlwm4"
+new_board = [r[:] for r in current.board]
+```
+
+### Explanation:
+
+* Creates copy of board.
+
+---
+
+# Place Queen
+
+```python id="hjlwm5"
+new_board[current.row][col] = 1
+```
+
+### Explanation:
+
+* Places queen.
+
+---
+
+# Create Child Node
+
+```python id="ljlwm6"
+child = Node(
+    new_board,
+    current.row + 1,
+    current.g + 1
+)
+```
+
+### Explanation:
+
+* Creates next state.
+
+* Row increases
+
+* Cost increases
+
+---
+
+```python id="pjlwm7"
+open_list.append(child)
+```
+
+### Explanation:
+
+* Adds child node into open list.
+
+---
+
+```python id="tjlwm8"
+return None
+```
+
+### Explanation:
+
+* No solution exists.
+
+---
+
+# 5. Print Board Function
+
+```python id="xjlwm9"
+def printBoard(board, n):
+```
+
+### Explanation:
+
+* Prints final solution board.
+
+---
+
+```python id="0jlnm1"
+for i in range(n):
+```
+
+### Explanation:
+
+* Traverses rows.
+
+---
+
+```python id="2jlnm2"
+for j in range(n):
+```
+
+### Explanation:
+
+* Traverses columns.
+
+---
+
+```python id="4jlnm3"
+print(board[i][j], end=" ")
+```
+
+### Explanation:
+
+* Prints board values.
+
+---
+
+# 6. Main Function
+
+```python id="6jlnm4"
+def main():
+```
+
+### Explanation:
+
+* Driver function.
+
+---
+
+```python id="8jlnm5"
+n = int(input("Enter number of Queens: "))
+```
+
+### Explanation:
+
+* Takes number of queens.
+
+---
+
+```python id="ajlnm6"
+solution = AStar_NQueen(n)
+```
+
+### Explanation:
+
+* Calls A* N-Queen algorithm.
+
+---
+
+```python id="cjlnm7"
+if solution:
+```
+
+### Explanation:
+
+* Checks solution exists.
+
+---
+
+```python id="ejlnm8"
+printBoard(solution, n)
+```
+
+### Explanation:
+
+* Prints solution board.
+
+---
+
+```python id="gjlnm9"
+print("No solution exists")
+```
+
+### Explanation:
+
+* Prints failure message.
+
+---
+
+# 7. Program Execution
+
+```python id="ijlnn0"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Executes only if file runs directly.
+
+---
+
+```python id="kjlnn1"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is N-Queen Problem?
+
+Place N queens on chessboard so that no queens attack each other.
+
+---
+
+## What is Heuristic Function here?
+
+Number of attacking queen pairs.
+
+---
+
+## Why use A* Algorithm?
+
+To find optimal solution efficiently using heuristic.
+
+---
+
+## What does f(n) represent?
+
+[
+f(n)=g(n)+h(n)
+]
+
+Where:
+
+* `g(n)` = actual cost
+* `h(n)` = heuristic cost
+
+f(n)=g(n)+h(n)
+
+---
+
+# Time Complexity
+
+Worst case:
+
+[
+O(N!)
+]
+
+O(N!)

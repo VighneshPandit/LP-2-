@@ -1,0 +1,978 @@
+# Dijkstra and Kruskal Algorithm — Line by Line Explanation
+
+# Aim of Program
+
+This program implements:
+
+1. **Dijkstra’s Algorithm** → Finds shortest path from source node.
+2. **Kruskal’s Algorithm** → Finds Minimum Spanning Tree (MST).
+
+Program is menu driven.
+
+---
+
+# What is Dijkstra Algorithm?
+
+Dijkstra algorithm finds:
+
+* Shortest distance
+* From one source node
+* To all other nodes
+
+Used for:
+
+* GPS
+* Network routing
+* Maps
+
+---
+
+# What is Kruskal Algorithm?
+
+Kruskal algorithm finds:
+
+* Minimum Spanning Tree (MST)
+
+MST means:
+
+* Connect all vertices
+* Minimum total cost
+* No cycles
+
+---
+
+# 1. Import Heap Queue
+
+```python id="x9jlwm"
+import heapq
+```
+
+### Explanation:
+
+* `heapq` module is used for priority queue.
+* Priority queue helps to get minimum distance node quickly.
+
+---
+
+# ---------------- DIJKSTRA ALGORITHM ----------------
+
+# 2. Dijkstra Function
+
+```python id="3jlwm7"
+def dijkstra(graph, start, n):
+```
+
+### Explanation:
+
+* Function for shortest path calculation.
+
+Parameters:
+
+* `graph` → adjacency list
+* `start` → source vertex
+* `n` → number of vertices
+
+---
+
+# Distance Array
+
+```python id="7jlwm8"
+dist = [float('inf')] * n
+```
+
+### Explanation:
+
+* Creates distance array.
+* Initially all distances are infinity.
+
+Example:
+
+```python id="ajlwm9"
+[∞, ∞, ∞, ∞]
+```
+
+---
+
+```python id="djlwm0"
+dist[start] = 0
+```
+
+### Explanation:
+
+* Source vertex distance is 0.
+
+---
+
+# Priority Queue
+
+```python id="gjlwn1"
+pq = []
+```
+
+### Explanation:
+
+* Empty priority queue created.
+
+---
+
+```python id="jjlwn2"
+heapq.heappush(pq, (0, start))
+```
+
+### Explanation:
+
+* Inserts source vertex into queue.
+* Format:
+  `(distance, vertex)`
+
+---
+
+# Main Loop
+
+```python id="mjlwn3"
+while pq:
+```
+
+### Explanation:
+
+* Runs until queue becomes empty.
+
+---
+
+```python id="pjlwn4"
+current_dist, u = heapq.heappop(pq)
+```
+
+### Explanation:
+
+* Removes minimum distance vertex.
+
+Example:
+
+```python id="sjlwn5"
+(2, 1)
+```
+
+means:
+
+* Distance = 2
+* Vertex = 1
+
+---
+
+# Traverse Neighbors
+
+```python id="vjlwn6"
+for v, weight in graph[u]:
+```
+
+### Explanation:
+
+* Visits all adjacent vertices.
+
+Where:
+
+* `v` = neighbor vertex
+* `weight` = edge cost
+
+---
+
+# Relaxation Condition
+
+```python id="yjlwn7"
+if dist[v] > current_dist + weight:
+```
+
+### Explanation:
+
+* Checks if shorter path found.
+
+Formula:
+
+[
+\text{New Distance} = \text{Current Distance} + \text{Weight}
+]
+
+New\ Distance=Current\ Distance+Weight
+
+---
+
+```python id="2jlwn8"
+dist[v] = current_dist + weight
+```
+
+### Explanation:
+
+* Updates shorter distance.
+
+---
+
+```python id="5jlwn9"
+heapq.heappush(pq, (dist[v], v))
+```
+
+### Explanation:
+
+* Pushes updated node into queue.
+
+---
+
+# Print Result
+
+```python id="8jlwo0"
+print("\nShortest distances from source:")
+```
+
+### Explanation:
+
+* Displays final shortest distances.
+
+---
+
+```python id="bjlwo1"
+for i in range(n):
+```
+
+### Explanation:
+
+* Traverses all vertices.
+
+---
+
+```python id="ejlwo2"
+print(f"Vertex {i} -> Distance {dist[i]}")
+```
+
+### Explanation:
+
+* Prints shortest distance of each vertex.
+
+---
+
+# ---------------- KRUSKAL ALGORITHM ----------------
+
+# 3. Graph Class
+
+```python id="hjlwo3"
+class Graph:
+```
+
+### Explanation:
+
+* Graph class for Kruskal algorithm.
+
+---
+
+# Constructor
+
+```python id="kjlwo4"
+def __init__(self, vertices):
+```
+
+### Explanation:
+
+* Initializes graph.
+
+---
+
+```python id="njlwo5"
+self.V = vertices
+```
+
+### Explanation:
+
+* Stores number of vertices.
+
+---
+
+```python id="qjlwo6"
+self.graph = []
+```
+
+### Explanation:
+
+* Stores all edges.
+
+Format:
+
+```python id="tjlwo7"
+[u, v, weight]
+```
+
+---
+
+# Add Edge Function
+
+```python id="wjlwo8"
+def add_edge(self, u, v, w):
+```
+
+### Explanation:
+
+* Adds edge into graph.
+
+---
+
+```python id="zjlwo9"
+self.graph.append([u, v, w])
+```
+
+### Explanation:
+
+* Stores edge information.
+
+---
+
+# Find Function (Disjoint Set)
+
+```python id="3jlwp0"
+def find(self, parent, i):
+```
+
+### Explanation:
+
+* Finds parent/root of node.
+
+Used in Union-Find structure.
+
+---
+
+```python id="6jlwp1"
+if parent[i] != i:
+```
+
+### Explanation:
+
+* Checks node is not root.
+
+---
+
+```python id="9jlwp2"
+parent[i] = self.find(parent, parent[i])
+```
+
+### Explanation:
+
+* Path compression optimization.
+* Makes future searches faster.
+
+---
+
+```python id="cjlwp3"
+return parent[i]
+```
+
+### Explanation:
+
+* Returns root parent.
+
+---
+
+# Union Function
+
+```python id="fjlwp4"
+def union(self, parent, rank, x, y):
+```
+
+### Explanation:
+
+* Combines two sets.
+
+---
+
+```python id="ijlwp5"
+root_x = self.find(parent, x)
+root_y = self.find(parent, y)
+```
+
+### Explanation:
+
+* Finds roots of both nodes.
+
+---
+
+# Union by Rank
+
+```python id="ljlwp6"
+if rank[root_x] < rank[root_y]:
+```
+
+### Explanation:
+
+* Smaller tree joins larger tree.
+
+---
+
+```python id="ojlwp7"
+parent[root_x] = root_y
+```
+
+### Explanation:
+
+* Makes root_y parent.
+
+---
+
+```python id="rjlwp8"
+elif rank[root_x] > rank[root_y]:
+```
+
+### Explanation:
+
+* Opposite condition.
+
+---
+
+```python id="ujlwp9"
+parent[root_y] = root_x
+```
+
+### Explanation:
+
+* Makes root_x parent.
+
+---
+
+```python id="xjlwq0"
+else:
+```
+
+### Explanation:
+
+* If ranks equal.
+
+---
+
+```python id="0jlwq1"
+parent[root_y] = root_x
+rank[root_x] += 1
+```
+
+### Explanation:
+
+* Merges trees.
+* Increases rank.
+
+---
+
+# Kruskal MST Function
+
+```python id="3jlwq2"
+def kruskal_mst(self):
+```
+
+### Explanation:
+
+* Finds Minimum Spanning Tree.
+
+---
+
+```python id="6jlwq3"
+result = []
+```
+
+### Explanation:
+
+* Stores MST edges.
+
+---
+
+```python id="9jlwq4"
+i, e = 0, 0
+```
+
+### Explanation:
+
+* `i` → edge index
+* `e` → MST edge count
+
+---
+
+# Sort Edges
+
+```python id="cjlwq5"
+self.graph.sort(key=lambda item: item[2])
+```
+
+### Explanation:
+
+* Sorts edges by weight.
+
+Smallest edge first.
+
+---
+
+# Parent and Rank Arrays
+
+```python id="fjlwq6"
+parent = []
+rank = []
+```
+
+### Explanation:
+
+* Used for disjoint set.
+
+---
+
+```python id="ijlwq7"
+for node in range(self.V):
+```
+
+### Explanation:
+
+* Initializes arrays.
+
+---
+
+```python id="ljlwq8"
+parent.append(node)
+rank.append(0)
+```
+
+### Explanation:
+
+* Initially every node is its own parent.
+
+---
+
+# Main Loop
+
+```python id="ojlwq9"
+while e < self.V - 1 and i < len(self.graph):
+```
+
+### Explanation:
+
+* MST contains exactly:
+
+[
+V-1
+]
+
+edges.
+
+V-1
+
+---
+
+# Get Edge
+
+```python id="rjlwr0"
+u, v, w = self.graph[i]
+```
+
+### Explanation:
+
+* Gets current edge.
+
+---
+
+```python id="ujlwr1"
+i += 1
+```
+
+### Explanation:
+
+* Moves to next edge.
+
+---
+
+# Find Roots
+
+```python id="xjlwr2"
+x = self.find(parent, u)
+y = self.find(parent, v)
+```
+
+### Explanation:
+
+* Finds set representatives.
+
+---
+
+# Cycle Check
+
+```python id="0jlwr3"
+if x != y:
+```
+
+### Explanation:
+
+* Different roots means no cycle.
+
+---
+
+```python id="3jlwr4"
+result.append([u, v, w])
+```
+
+### Explanation:
+
+* Adds edge into MST.
+
+---
+
+```python id="6jlwr5"
+e += 1
+```
+
+### Explanation:
+
+* Increases edge count.
+
+---
+
+```python id="9jlwr6"
+self.union(parent, rank, x, y)
+```
+
+### Explanation:
+
+* Merges sets.
+
+---
+
+# Print MST
+
+```python id="cjlwr7"
+print("\nEdges in MST:")
+```
+
+### Explanation:
+
+* Displays MST edges.
+
+---
+
+```python id="fjlwr8"
+total_cost = 0
+```
+
+### Explanation:
+
+* Stores total MST cost.
+
+---
+
+```python id="ijlwr9"
+for u, v, w in result:
+```
+
+### Explanation:
+
+* Traverses MST edges.
+
+---
+
+```python id="ljlws0"
+print(f"{u} -- {v} == {w}")
+```
+
+### Explanation:
+
+* Prints edge and weight.
+
+---
+
+```python id="ojlws1"
+total_cost += w
+```
+
+### Explanation:
+
+* Adds edge weight into total cost.
+
+---
+
+```python id="rjlws2"
+print("Total Cost:", total_cost)
+```
+
+### Explanation:
+
+* Displays total MST cost.
+
+---
+
+# ---------------- MENU DRIVEN PROGRAM ----------------
+
+# Main Function
+
+```python id="ujlws3"
+def main():
+```
+
+### Explanation:
+
+* Driver function.
+
+---
+
+```python id="xjlws4"
+while True:
+```
+
+### Explanation:
+
+* Infinite loop for menu.
+
+---
+
+# Display Menu
+
+```python id="0jlws5"
+print("\n===== MENU =====")
+```
+
+### Explanation:
+
+* Shows available choices.
+
+---
+
+```python id="3jlws6"
+choice = int(input("Enter your choice: "))
+```
+
+### Explanation:
+
+* Takes user choice.
+
+---
+
+# Kruskal Choice
+
+```python id="6jlws7"
+if choice == 1:
+```
+
+### Explanation:
+
+* Executes Kruskal algorithm.
+
+---
+
+```python id="9jlws8"
+V = int(input("Enter number of vertices: "))
+```
+
+### Explanation:
+
+* Takes number of vertices.
+
+---
+
+```python id="cjlws9"
+E = int(input("Enter number of edges: "))
+```
+
+### Explanation:
+
+* Takes number of edges.
+
+---
+
+```python id="fjlwt0"
+g = Graph(V)
+```
+
+### Explanation:
+
+* Creates graph object.
+
+---
+
+```python id="ijlwt1"
+u, v, w = map(int, input().split())
+```
+
+### Explanation:
+
+* Takes:
+
+  * Source vertex
+  * Destination vertex
+  * Weight
+
+---
+
+```python id="ljlwt2"
+g.add_edge(u, v, w)
+```
+
+### Explanation:
+
+* Adds edge into graph.
+
+---
+
+```python id="ojlwt3"
+g.kruskal_mst()
+```
+
+### Explanation:
+
+* Calls Kruskal algorithm.
+
+---
+
+# Dijkstra Choice
+
+```python id="rjlwt4"
+elif choice == 2:
+```
+
+### Explanation:
+
+* Executes Dijkstra algorithm.
+
+---
+
+```python id="ujlwt5"
+graph = {i: [] for i in range(n)}
+```
+
+### Explanation:
+
+* Creates adjacency list.
+
+Example:
+
+```python id="xjlwt6"
+{
+0: [],
+1: [],
+2: []
+}
+```
+
+---
+
+```python id="0jlwt7"
+graph[u].append((v, w))
+```
+
+### Explanation:
+
+* Adds edge into adjacency list.
+
+---
+
+```python id="3jlwt8"
+graph[v].append((u, w))
+```
+
+### Explanation:
+
+* Makes graph undirected.
+
+---
+
+```python id="6jlwt9"
+start = int(input("Enter source vertex: "))
+```
+
+### Explanation:
+
+* Takes source node.
+
+---
+
+```python id="9jlwu0"
+dijkstra(graph, start, n)
+```
+
+### Explanation:
+
+* Calls Dijkstra algorithm.
+
+---
+
+# Exit Choice
+
+```python id="cjlwu1"
+elif choice == 3:
+```
+
+### Explanation:
+
+* Exit option.
+
+---
+
+```python id="fjlwu2"
+break
+```
+
+### Explanation:
+
+* Stops loop.
+
+---
+
+# Run Program
+
+```python id="ijlwu3"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is Dijkstra Algorithm?
+
+It finds shortest path from one source vertex to all other vertices.
+
+---
+
+## What is Kruskal Algorithm?
+
+It finds Minimum Spanning Tree using greedy approach.
+
+---
+
+## What is MST?
+
+Minimum Spanning Tree connects all vertices with minimum total cost and no cycles.
+
+---
+
+## Why Priority Queue is used in Dijkstra?
+
+To always select minimum distance vertex.
+
+---
+
+## What data structure is used in Kruskal?
+
+Disjoint Set (Union-Find).
+
+---
+
+# Time Complexity
+
+## Dijkstra
+
+Using priority queue:
+
+[
+O((V+E)\log V)
+]
+
+O((V+E)\log V)
+
+---
+
+## Kruskal
+
+[
+O(E \log E)
+]
+
+O(E\log E)

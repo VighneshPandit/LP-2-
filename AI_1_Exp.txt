@@ -1,0 +1,785 @@
+# DFS and BFS with Path Finding (Undirected Graph) — Line by Line Explanation
+
+You can explain this program in the practical like this:
+
+---
+
+# Aim of Program
+
+This program creates an **undirected graph** and performs:
+
+1. **DFS Traversal**
+2. **DFS Path Finding**
+3. **BFS Traversal**
+4. **BFS Path Finding**
+
+---
+
+# 1. Import Statement
+
+```python
+from collections import deque
+```
+
+### Explanation:
+
+* `deque` is imported from Python collections module.
+* `deque` works like a queue.
+* It is used in **BFS** because BFS follows **FIFO (First In First Out)**.
+
+### Examiner Explanation:
+
+“Deque is used to implement queue operations efficiently in BFS.”
+
+---
+
+# 2. Create Graph Function
+
+```python
+def create_graph():
+```
+
+### Explanation:
+
+* Function to create graph dynamically using user input.
+
+---
+
+```python
+graph = {}
+```
+
+### Explanation:
+
+* Empty dictionary created.
+* Dictionary stores graph in adjacency list format.
+
+Example:
+
+```python
+{
+ 'A': ['B', 'C'],
+ 'B': ['A']
+}
+```
+
+---
+
+```python
+n = int(input("Enter number of nodes: "))
+```
+
+### Explanation:
+
+* Takes number of nodes from user.
+
+---
+
+```python
+for i in range(n):
+```
+
+### Explanation:
+
+* Loop runs `n` times to add all nodes.
+
+---
+
+```python
+node = input(f"Enter node {i+1}: ")
+```
+
+### Explanation:
+
+* Takes node name as input.
+
+---
+
+```python
+graph[node] = []
+```
+
+### Explanation:
+
+* Creates empty neighbor list for each node.
+
+---
+
+```python
+e = int(input("Enter number of edges: "))
+```
+
+### Explanation:
+
+* Takes number of edges from user.
+
+---
+
+```python
+for i in range(e):
+```
+
+### Explanation:
+
+* Loop runs for every edge.
+
+---
+
+```python
+u = input("Enter first node of edge: ")
+v = input("Enter second node of edge: ")
+```
+
+### Explanation:
+
+* Takes two connected nodes.
+
+---
+
+```python
+graph[u].append(v)
+graph[v].append(u)
+```
+
+### Explanation:
+
+* Adds connection both ways.
+* Therefore graph becomes **undirected graph**.
+
+Example:
+If A connected to B:
+
+```python
+A → B
+B → A
+```
+
+---
+
+```python
+return graph
+```
+
+### Explanation:
+
+* Returns complete graph.
+
+---
+
+# 3. DFS Traversal Function
+
+```python
+def dfs_traversal(graph, node, visited, traversal):
+```
+
+### Explanation:
+
+* Function performs DFS traversal recursively.
+
+Parameters:
+
+* `graph` → graph structure
+* `node` → current node
+* `visited` → stores visited nodes
+* `traversal` → stores traversal order
+
+---
+
+```python
+visited.add(node)
+```
+
+### Explanation:
+
+* Marks current node as visited.
+
+---
+
+```python
+traversal.append(node)
+```
+
+### Explanation:
+
+* Adds node to traversal list.
+
+---
+
+```python
+for neighbor in graph[node]:
+```
+
+### Explanation:
+
+* Visits all neighbors of current node.
+
+---
+
+```python
+if neighbor not in visited:
+```
+
+### Explanation:
+
+* Checks neighbor is not already visited.
+
+---
+
+```python
+dfs_traversal(graph, neighbor, visited, traversal)
+```
+
+### Explanation:
+
+* Recursive DFS call for neighbor node.
+
+### Examiner Explanation:
+
+“DFS goes deep into one branch before backtracking.”
+
+---
+
+# 4. DFS Path Finding Function
+
+```python
+def dfs_path(graph, node, target, visited, parent):
+```
+
+### Explanation:
+
+* Finds path from source to target using DFS.
+
+---
+
+```python
+visited.add(node)
+```
+
+### Explanation:
+
+* Marks current node visited.
+
+---
+
+```python
+if node == target:
+    return True
+```
+
+### Explanation:
+
+* If target found, return True.
+
+---
+
+```python
+for neighbor in graph[node]:
+```
+
+### Explanation:
+
+* Traverses all adjacent nodes.
+
+---
+
+```python
+if neighbor not in visited:
+```
+
+### Explanation:
+
+* Avoids revisiting nodes.
+
+---
+
+```python
+parent[neighbor] = node
+```
+
+### Explanation:
+
+* Stores parent of neighbor.
+* Helps in reconstructing path later.
+
+Example:
+
+```python
+B came from A
+C came from B
+```
+
+---
+
+```python
+if dfs_path(graph, neighbor, target, visited, parent):
+    return True
+```
+
+### Explanation:
+
+* Recursive DFS search.
+* If target found anywhere, return True.
+
+---
+
+```python
+return False
+```
+
+### Explanation:
+
+* Target not found.
+
+---
+
+# 5. BFS Traversal Function
+
+```python
+def bfs_traversal(graph, start):
+```
+
+### Explanation:
+
+* Performs BFS traversal using queue.
+
+---
+
+```python
+visited = set()
+queue = deque()
+traversal = []
+```
+
+### Explanation:
+
+* `visited` → stores visited nodes
+* `queue` → BFS queue
+* `traversal` → traversal order
+
+---
+
+```python
+queue.append(start)
+visited.add(start)
+```
+
+### Explanation:
+
+* Adds starting node into queue.
+* Marks it visited.
+
+---
+
+```python
+while queue:
+```
+
+### Explanation:
+
+* Loop runs until queue becomes empty.
+
+---
+
+```python
+node = queue.popleft()
+```
+
+### Explanation:
+
+* Removes first element from queue.
+* FIFO operation.
+
+---
+
+```python
+traversal.append(node)
+```
+
+### Explanation:
+
+* Adds node into traversal result.
+
+---
+
+```python
+for neighbor in graph[node]:
+```
+
+### Explanation:
+
+* Visits all neighbors.
+
+---
+
+```python
+if neighbor not in visited:
+```
+
+### Explanation:
+
+* Prevents revisiting nodes.
+
+---
+
+```python
+visited.add(neighbor)
+queue.append(neighbor)
+```
+
+### Explanation:
+
+* Marks neighbor visited.
+* Adds neighbor into queue.
+
+### Examiner Explanation:
+
+“BFS visits nodes level by level using queue.”
+
+---
+
+```python
+return traversal
+```
+
+### Explanation:
+
+* Returns BFS traversal order.
+
+---
+
+# 6. BFS Path Function
+
+```python
+def bfs_path(graph, start, target):
+```
+
+### Explanation:
+
+* Finds shortest path using BFS.
+
+---
+
+```python
+parent = {}
+```
+
+### Explanation:
+
+* Stores parent of each node.
+
+---
+
+```python
+parent[start] = None
+```
+
+### Explanation:
+
+* Start node has no parent.
+
+---
+
+```python
+while queue:
+```
+
+### Explanation:
+
+* BFS loop starts.
+
+---
+
+```python
+if node == target:
+```
+
+### Explanation:
+
+* Checks target found or not.
+
+---
+
+# Backtracking Path
+
+```python
+path = []
+curr = target
+```
+
+### Explanation:
+
+* Starts from target node.
+
+---
+
+```python
+while curr is not None:
+```
+
+### Explanation:
+
+* Backtracks until source node.
+
+---
+
+```python
+path.append(curr)
+curr = parent[curr]
+```
+
+### Explanation:
+
+* Adds current node into path.
+* Moves to parent node.
+
+---
+
+```python
+path.reverse()
+```
+
+### Explanation:
+
+* Reverses path because backtracking starts from target.
+
+---
+
+```python
+return path
+```
+
+### Explanation:
+
+* Returns final path.
+
+---
+
+# 7. Main Function
+
+```python
+def main():
+```
+
+### Explanation:
+
+* Main driver function.
+
+---
+
+```python
+graph = create_graph()
+```
+
+### Explanation:
+
+* Creates graph.
+
+---
+
+```python
+while True:
+```
+
+### Explanation:
+
+* Infinite loop for menu driven program.
+
+---
+
+# Menu Printing
+
+```python
+print("\n----- MENU -----")
+```
+
+### Explanation:
+
+* Displays menu options.
+
+---
+
+```python
+choice = int(input("Enter your choice: "))
+```
+
+### Explanation:
+
+* Takes user choice.
+
+---
+
+# DFS Choice
+
+```python
+if choice == 1:
+```
+
+### Explanation:
+
+* Executes DFS operations.
+
+---
+
+```python
+visited = set()
+traversal = []
+```
+
+### Explanation:
+
+* Initializes DFS variables.
+
+---
+
+```python
+dfs_traversal(graph, start, visited, traversal)
+```
+
+### Explanation:
+
+* Calls DFS traversal function.
+
+---
+
+```python
+print("DFS Traversal:", traversal)
+```
+
+### Explanation:
+
+* Displays traversal.
+
+---
+
+# DFS Path Reconstruction
+
+```python
+curr = target
+while curr is not None:
+```
+
+### Explanation:
+
+* Backtracks from target to source.
+
+---
+
+```python
+path.reverse()
+```
+
+### Explanation:
+
+* Makes path correct order.
+
+---
+
+# BFS Choice
+
+```python
+elif choice == 2:
+```
+
+### Explanation:
+
+* Executes BFS operations.
+
+---
+
+```python
+traversal = bfs_traversal(graph, start)
+```
+
+### Explanation:
+
+* Calls BFS traversal.
+
+---
+
+```python
+path = bfs_path(graph, start, target)
+```
+
+### Explanation:
+
+* Finds shortest path using BFS.
+
+---
+
+# Exit Choice
+
+```python
+elif choice == 3:
+```
+
+### Explanation:
+
+* Exit program option.
+
+---
+
+```python
+break
+```
+
+### Explanation:
+
+* Terminates loop.
+
+---
+
+# Run Program
+
+```python
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is DFS?
+
+DFS stands for Depth First Search.
+It explores one branch completely before backtracking.
+Uses recursion or stack.
+
+---
+
+## What is BFS?
+
+BFS stands for Breadth First Search.
+It explores nodes level by level.
+Uses queue.
+
+---
+
+# Difference Between DFS and BFS
+
+| DFS                        | BFS                 |
+| -------------------------- | ------------------- |
+| Uses Stack/Recursion       | Uses Queue          |
+| Goes deep first            | Goes level by level |
+| May not give shortest path | Gives shortest path |
+| Less memory sometimes      | More memory         |
+
+---
+
+# Time Complexity
+
+For both DFS and BFS:
+
+[
+O(V + E)
+]
+
+Where:
+
+* `V` = Number of vertices
+* `E` = Number of edges
+
+O(V+E)

@@ -1,0 +1,879 @@
+# A* Algorithm for 8 Puzzle Problem — Line by Line Explanation
+
+# Aim of Program
+
+This program solves the **8 Puzzle Problem** using the **A* (A Star) Search Algorithm**.
+
+It finds the shortest path from initial state to goal state using:
+
+* Cost function
+* Heuristic function (Manhattan Distance)
+
+---
+
+# What is 8 Puzzle Problem?
+
+The puzzle contains:
+
+* Numbers from 1 to 8
+* One blank space represented by `0`
+
+Goal is to arrange numbers like this:
+
+```python id="gn7im2"
+1 2 3
+4 5 6
+7 8 0
+```
+
+---
+
+# What is A* Algorithm?
+
+A* is an informed search algorithm.
+
+It uses:
+
+[
+f(n) = g(n) + h(n)
+]
+
+Where:
+
+* `g(n)` = Cost from start state
+* `h(n)` = Heuristic value
+* `f(n)` = Total cost
+
+f(n)=g(n)+h(n)
+
+---
+
+# 1. Import Module
+
+```python id="vk62y9"
+import heapq
+```
+
+### Explanation:
+
+* `heapq` is used to create a **priority queue**.
+* Priority queue always removes smallest value first.
+* In A*, smallest `f(n)` value gets highest priority.
+
+### Examiner Explanation:
+
+“Heap queue is used for implementing priority queue in A* search.”
+
+---
+
+# 2. Goal State
+
+```python id="jlwmw4"
+GOAL_STATE = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 0]
+]
+```
+
+### Explanation:
+
+* Defines final target arrangement.
+* `0` represents blank tile.
+
+---
+
+# 3. Node Class
+
+```python id="r42k0m"
+class Node:
+```
+
+### Explanation:
+
+* Node class stores information about each puzzle state.
+
+---
+
+# Constructor Function
+
+```python id="yw1m75"
+def __init__(self, state, parent, g, h):
+```
+
+### Explanation:
+
+* Constructor initializes node data.
+
+Parameters:
+
+* `state` → current puzzle state
+* `parent` → previous node
+* `g` → cost from start
+* `h` → heuristic cost
+
+---
+
+```python id="6jlq4u"
+self.state = state
+```
+
+### Explanation:
+
+* Stores current puzzle configuration.
+
+---
+
+```python id="0krz72"
+self.parent = parent
+```
+
+### Explanation:
+
+* Stores previous node.
+* Used later for path printing.
+
+---
+
+```python id="mkow0s"
+self.g = g
+```
+
+### Explanation:
+
+* Cost from initial state.
+
+---
+
+```python id="rbq8ri"
+self.h = h
+```
+
+### Explanation:
+
+* Heuristic value.
+
+---
+
+```python id="5wm99n"
+self.f = g + h
+```
+
+### Explanation:
+
+* Total estimated cost.
+
+[
+f(n)=g(n)+h(n)
+]
+
+f(n)=g(n)+h(n)
+
+---
+
+# Less Than Function
+
+```python id="6n2s4x"
+def __lt__(self, other):
+```
+
+### Explanation:
+
+* Used for comparing nodes inside priority queue.
+
+---
+
+```python id="n3vw1m"
+return self.f < other.f
+```
+
+### Explanation:
+
+* Node with smaller `f` value gets higher priority.
+
+---
+
+# 4. Heuristic Function
+
+```python id="7svnnq"
+def heuristic(state):
+```
+
+### Explanation:
+
+* Calculates heuristic value using Manhattan Distance.
+
+---
+
+# Manhattan Distance
+
+It calculates:
+
+[
+|x_1 - x_2| + |y_1 - y_2|
+]
+
+|x_1-x_2|+|y_1-y_2|
+
+---
+
+```python id="ezocgq"
+distance = 0
+```
+
+### Explanation:
+
+* Variable to store total distance.
+
+---
+
+```python id="2oax2l"
+for i in range(3):
+    for j in range(3):
+```
+
+### Explanation:
+
+* Traverses all puzzle cells.
+
+---
+
+```python id="mfxyes"
+value = state[i][j]
+```
+
+### Explanation:
+
+* Gets current tile value.
+
+---
+
+```python id="z8rr7v"
+if value != 0:
+```
+
+### Explanation:
+
+* Ignores blank space.
+
+---
+
+# Goal Position Calculation
+
+```python id="e30pb9"
+goal_x = (value - 1) // 3
+goal_y = (value - 1) % 3
+```
+
+### Explanation:
+
+* Finds correct goal position of current tile.
+
+Example:
+For value `5`
+
+```python id="q7w6s0"
+goal_x = 1
+goal_y = 1
+```
+
+---
+
+```python id="7z5h4g"
+distance += abs(i - goal_x) + abs(j - goal_y)
+```
+
+### Explanation:
+
+* Adds Manhattan distance.
+
+---
+
+```python id="bd5bdb"
+return distance
+```
+
+### Explanation:
+
+* Returns total heuristic cost.
+
+---
+
+# 5. Find Blank Space
+
+```python id="g6mmsb"
+def find_blank(state):
+```
+
+### Explanation:
+
+* Finds position of blank tile (`0`).
+
+---
+
+```python id="8vmjlwm"
+if state[i][j] == 0:
+```
+
+### Explanation:
+
+* Checks blank tile.
+
+---
+
+```python id="66k1j0"
+return i, j
+```
+
+### Explanation:
+
+* Returns blank tile coordinates.
+
+---
+
+# 6. Convert State to Tuple
+
+```python id="m6u9ll"
+def state_to_tuple(state):
+```
+
+### Explanation:
+
+* Converts list into tuple.
+
+---
+
+```python id="yj0g44"
+return tuple(tuple(row) for row in state)
+```
+
+### Explanation:
+
+* Tuples are hashable.
+* Needed for storing states inside set.
+
+---
+
+# 7. Generate Neighbor States
+
+```python id="knb0u4"
+def get_neighbors(state):
+```
+
+### Explanation:
+
+* Generates all possible next moves.
+
+---
+
+```python id="c50mx5"
+neighbors = []
+```
+
+### Explanation:
+
+* Stores neighboring states.
+
+---
+
+```python id="7ht9s2"
+x, y = find_blank(state)
+```
+
+### Explanation:
+
+* Finds blank tile position.
+
+---
+
+# Possible Moves
+
+```python id="7zbv77"
+moves = [
+    (-1, 0),
+    (1, 0),
+    (0, -1),
+    (0, 1)
+]
+```
+
+### Explanation:
+
+* Represents:
+
+  * Up
+  * Down
+  * Left
+  * Right
+
+---
+
+```python id="vqq7u1"
+for dx, dy in moves:
+```
+
+### Explanation:
+
+* Tries all directions.
+
+---
+
+```python id="jlwm86"
+nx = x + dx
+ny = y + dy
+```
+
+### Explanation:
+
+* Calculates new position.
+
+---
+
+```python id="v7i1h0"
+if 0 <= nx < 3 and 0 <= ny < 3:
+```
+
+### Explanation:
+
+* Checks move is valid.
+
+---
+
+# Copy Current State
+
+```python id="bltmm8"
+new_state = [row[:] for row in state]
+```
+
+### Explanation:
+
+* Creates deep copy of puzzle state.
+
+---
+
+# Swap Tiles
+
+```python id="6oaxw7"
+new_state[x][y], new_state[nx][ny] = \
+new_state[nx][ny], new_state[x][y]
+```
+
+### Explanation:
+
+* Swaps blank tile with adjacent tile.
+
+---
+
+```python id="v3zpxk"
+neighbors.append(new_state)
+```
+
+### Explanation:
+
+* Adds new state into neighbors list.
+
+---
+
+```python id="o6pryn"
+return neighbors
+```
+
+### Explanation:
+
+* Returns all neighboring states.
+
+---
+
+# 8. Print Solution Path
+
+```python id="sx3u9j"
+def print_path(node):
+```
+
+### Explanation:
+
+* Prints complete solution path.
+
+---
+
+```python id="6od1os"
+path = []
+```
+
+### Explanation:
+
+* Stores solution states.
+
+---
+
+```python id="w3m1fx"
+while node:
+```
+
+### Explanation:
+
+* Backtracks from goal to start.
+
+---
+
+```python id="wn2i74"
+path.append(node.state)
+node = node.parent
+```
+
+### Explanation:
+
+* Adds current state.
+* Moves to parent node.
+
+---
+
+```python id="06s7xg"
+path.reverse()
+```
+
+### Explanation:
+
+* Reverses path to show start → goal.
+
+---
+
+```python id="c93g2n"
+for state in path:
+```
+
+### Explanation:
+
+* Prints each puzzle step.
+
+---
+
+# 9. A* Search Function
+
+```python id="oc80se"
+def a_star(start_state):
+```
+
+### Explanation:
+
+* Main A* algorithm.
+
+---
+
+# Open and Closed List
+
+```python id="p6u5x0"
+open_list = []
+closed_set = set()
+```
+
+### Explanation:
+
+* `open_list` → nodes to explore
+* `closed_set` → already explored nodes
+
+---
+
+# Create Start Node
+
+```python id="szdozr"
+start_node = Node(
+    start_state,
+    None,
+    0,
+    heuristic(start_state)
+)
+```
+
+### Explanation:
+
+* Creates initial node.
+
+Parameters:
+
+* State = start state
+* Parent = None
+* g = 0
+* h = heuristic value
+
+---
+
+```python id="w0lsvl"
+heapq.heappush(open_list, start_node)
+```
+
+### Explanation:
+
+* Inserts start node into priority queue.
+
+---
+
+# Main Loop
+
+```python id="d7nkvx"
+while open_list:
+```
+
+### Explanation:
+
+* Runs until open list becomes empty.
+
+---
+
+```python id="a1jlwm"
+current = heapq.heappop(open_list)
+```
+
+### Explanation:
+
+* Removes node with smallest `f` value.
+
+---
+
+# Goal Check
+
+```python id="5jtw6n"
+if current.state == GOAL_STATE:
+```
+
+### Explanation:
+
+* Checks goal reached.
+
+---
+
+```python id="y5wqhj"
+print("Total Moves =", current.g)
+```
+
+### Explanation:
+
+* Displays total moves required.
+
+---
+
+```python id="8n7g0v"
+print_path(current)
+```
+
+### Explanation:
+
+* Prints solution path.
+
+---
+
+```python id="z7vl7m"
+closed_set.add(state_to_tuple(current.state))
+```
+
+### Explanation:
+
+* Marks current state visited.
+
+---
+
+# Generate Neighbor States
+
+```python id="n4ajtw"
+for neighbor in get_neighbors(current.state):
+```
+
+### Explanation:
+
+* Generates all next possible states.
+
+---
+
+```python id="7vbbzk"
+if state_to_tuple(neighbor) in closed_set:
+    continue
+```
+
+### Explanation:
+
+* Skips already visited states.
+
+---
+
+# Create Neighbor Node
+
+```python id="1djhba"
+neighbor_node = Node(
+    neighbor,
+    current,
+    current.g + 1,
+    heuristic(neighbor)
+)
+```
+
+### Explanation:
+
+* Creates neighbor node.
+
+* Parent = current node
+
+* g = current cost + 1
+
+* h = heuristic value
+
+---
+
+```python id="z2v46w"
+heapq.heappush(open_list, neighbor_node)
+```
+
+### Explanation:
+
+* Adds neighbor into priority queue.
+
+---
+
+```python id="e0e8fk"
+print("No Solution Found")
+```
+
+### Explanation:
+
+* Prints message if solution doesn't exist.
+
+---
+
+# 10. Main Function
+
+```python id="q0ztxj"
+def main():
+```
+
+### Explanation:
+
+* Driver function.
+
+---
+
+```python id="xpt29f"
+print("Enter the initial state row-wise")
+```
+
+### Explanation:
+
+* Instructions for user input.
+
+---
+
+```python id="9qtm1m"
+start_state = []
+```
+
+### Explanation:
+
+* Stores initial puzzle state.
+
+---
+
+```python id="22xq50"
+for i in range(3):
+```
+
+### Explanation:
+
+* Takes 3 rows input.
+
+---
+
+```python id="eyghf6"
+row = list(map(int, input().split()))
+```
+
+### Explanation:
+
+* Takes row input as integers.
+
+---
+
+```python id="prg58j"
+start_state.append(row)
+```
+
+### Explanation:
+
+* Adds row into puzzle state.
+
+---
+
+```python id="xahh0r"
+a_star(start_state)
+```
+
+### Explanation:
+
+* Calls A* algorithm.
+
+---
+
+# 11. Program Execution
+
+```python id="9mk0f2"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Checks file is executed directly.
+
+---
+
+```python id="pxjlwm"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is A* Algorithm?
+
+A* is an informed search algorithm that uses:
+
+* Actual cost `g(n)`
+* Heuristic cost `h(n)`
+
+to find shortest path.
+
+---
+
+## What is Heuristic Function?
+
+Heuristic estimates distance from current state to goal state.
+
+---
+
+## What heuristic is used here?
+
+Manhattan Distance.
+
+---
+
+## Why Priority Queue is used?
+
+To always expand node with minimum total cost `f(n)`.
+
+---
+
+# Time Complexity
+
+Worst case:
+
+[
+O(b^d)
+]
+
+Where:
+
+* `b` = branching factor
+* `d` = depth of solution
+
+O(b^d)

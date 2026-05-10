@@ -1,0 +1,689 @@
+# Stock Market Expert System — Line by Line Explanation
+
+# Aim of Program
+
+This program creates a simple **Stock Market Expert System** using Python.
+
+The system:
+
+* Takes market conditions as input
+* Applies predefined rules
+* Calculates score
+* Gives decision:
+
+  * BUY
+  * HOLD
+  * SELL
+
+---
+
+# What is an Expert System?
+
+An Expert System is an AI-based system that:
+
+* Makes decisions like a human expert
+* Uses:
+
+  * Knowledge Base
+  * Rules
+  * Inference Engine
+
+Used in:
+
+* Medical diagnosis
+* Trading systems
+* Help desk systems
+* Banking
+
+---
+
+# 1. Main Function
+
+```python id="a7jn04"
+def main():
+```
+
+### Explanation:
+
+* Main driver function of program.
+
+---
+
+# Score Variable
+
+```python id="d7jn05"
+score = 0
+```
+
+### Explanation:
+
+* Stores total market score.
+* Score changes according to market conditions.
+
+---
+
+# Program Heading
+
+```python id="g7jn06"
+print("=====================================")
+```
+
+### Explanation:
+
+* Prints design line.
+
+---
+
+```python id="j7jn07"
+print("      STOCK MARKET EXPERT SYSTEM (AI)")
+```
+
+### Explanation:
+
+* Displays program title.
+
+---
+
+# ---------------- INPUT SECTION ----------------
+
+# Market Trend Menu
+
+```python id="m7jn08"
+print("\nMarket Trend:")
+```
+
+### Explanation:
+
+* Displays market trend options.
+
+---
+
+```python id="p7jn09"
+print("1. Rising\n2. Falling\n3. Stable")
+```
+
+### Explanation:
+
+* Market conditions:
+
+  * Rising
+  * Falling
+  * Stable
+
+`\n` means new line.
+
+---
+
+# Take Trend Input
+
+```python id="s7jn10"
+trend = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes market trend from user.
+
+---
+
+# Price Level Menu
+
+```python id="v7jn11"
+print("\nPrice Level:")
+```
+
+### Explanation:
+
+* Displays stock price options.
+
+---
+
+```python id="y7jn12"
+print("1. Low\n2. Medium\n3. High")
+```
+
+### Explanation:
+
+* Price categories:
+
+  * Low
+  * Medium
+  * High
+
+---
+
+# Take Price Input
+
+```python id="27jn13"
+price = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes stock price level.
+
+---
+
+# Risk Level Menu
+
+```python id="57jn14"
+print("\nRisk Level:")
+```
+
+### Explanation:
+
+* Displays investment risk options.
+
+---
+
+```python id="87jn15"
+print("1. Low Risk\n2. Medium Risk\n3. High Risk")
+```
+
+### Explanation:
+
+* Risk categories.
+
+---
+
+# Take Risk Input
+
+```python id="b7jn16"
+risk = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes risk level input.
+
+---
+
+# Trading Volume Menu
+
+```python id="e7jn17"
+print("\nTrading Volume:")
+```
+
+### Explanation:
+
+* Displays trading volume options.
+
+---
+
+```python id="h7jn18"
+print("1. Low\n2. Medium\n3. High")
+```
+
+### Explanation:
+
+* Volume categories.
+
+---
+
+# Take Volume Input
+
+```python id="k7jn19"
+volume = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes trading volume input.
+
+---
+
+# Analysis Message
+
+```python id="n7jn20"
+print("\nAnalyzing Market Conditions...\n")
+```
+
+### Explanation:
+
+* Displays analysis message.
+
+---
+
+# ---------------- KNOWLEDGE BASE RULES ----------------
+
+# Trend Rules
+
+```python id="q7jn21"
+if trend == 1:
+```
+
+### Explanation:
+
+* Checks if market is rising.
+
+---
+
+```python id="t7jn22"
+print("Rule Applied: Rising Market (+2)")
+```
+
+### Explanation:
+
+* Displays applied rule.
+
+---
+
+```python id="w7jn23"
+score += 2
+```
+
+### Explanation:
+
+* Rising market gives positive score.
+
+---
+
+# Falling Market Rule
+
+```python id="z7jn24"
+elif trend == 2:
+```
+
+### Explanation:
+
+* Checks falling market.
+
+---
+
+```python id="28jn25"
+print("Rule Applied: Falling Market (-2)")
+```
+
+### Explanation:
+
+* Displays falling market rule.
+
+---
+
+```python id="58jn26"
+score -= 2
+```
+
+### Explanation:
+
+* Falling market decreases score.
+
+---
+
+# Stable Market Rule
+
+```python id="88jn27"
+else:
+```
+
+### Explanation:
+
+* Executes for stable market.
+
+---
+
+```python id="b8jn28"
+print("Rule Applied: Stable Market (+0)")
+```
+
+### Explanation:
+
+* Stable market has neutral effect.
+
+---
+
+# ---------------- PRICE RULES ----------------
+
+# Low Price Rule
+
+```python id="e8jn29"
+if price == 1:
+```
+
+### Explanation:
+
+* Checks low stock price.
+
+---
+
+```python id="h8jn30"
+print("Rule Applied: Low Price (+2)")
+```
+
+### Explanation:
+
+* Low price is good for buying.
+
+---
+
+```python id="k8jn31"
+score += 2
+```
+
+### Explanation:
+
+* Adds positive score.
+
+---
+
+# High Price Rule
+
+```python id="n8jn32"
+elif price == 3:
+```
+
+### Explanation:
+
+* Checks high stock price.
+
+---
+
+```python id="q8jn33"
+print("Rule Applied: High Price (-2)")
+```
+
+### Explanation:
+
+* High price may be risky.
+
+---
+
+```python id="t8jn34"
+score -= 2
+```
+
+### Explanation:
+
+* Decreases score.
+
+---
+
+# ---------------- RISK RULES ----------------
+
+# Low Risk Rule
+
+```python id="w8jn35"
+if risk == 1:
+```
+
+### Explanation:
+
+* Checks low-risk investment.
+
+---
+
+```python id="z8jn36"
+print("Rule Applied: Low Risk (+1)")
+```
+
+### Explanation:
+
+* Low risk is safer.
+
+---
+
+```python id="29jn37"
+score += 1
+```
+
+### Explanation:
+
+* Adds positive score.
+
+---
+
+# High Risk Rule
+
+```python id="59jn38"
+elif risk == 3:
+```
+
+### Explanation:
+
+* Checks high-risk investment.
+
+---
+
+```python id="89jn39"
+print("Rule Applied: High Risk (-1)")
+```
+
+### Explanation:
+
+* High risk reduces score.
+
+---
+
+```python id="b9jn40"
+score -= 1
+```
+
+### Explanation:
+
+* Decreases score.
+
+---
+
+# ---------------- VOLUME RULES ----------------
+
+# High Volume Rule
+
+```python id="e9jn41"
+if volume == 3:
+```
+
+### Explanation:
+
+* Checks high trading volume.
+
+---
+
+```python id="h9jn42"
+print("Rule Applied: High Volume (+1)")
+```
+
+### Explanation:
+
+* High volume indicates active market.
+
+---
+
+```python id="k9jn43"
+score += 1
+```
+
+### Explanation:
+
+* Adds positive score.
+
+---
+
+# Low Volume Rule
+
+```python id="n9jn44"
+elif volume == 1:
+```
+
+### Explanation:
+
+* Checks low trading activity.
+
+---
+
+```python id="q9jn45"
+print("Rule Applied: Low Volume (-1)")
+```
+
+### Explanation:
+
+* Low volume may indicate weak market.
+
+---
+
+```python id="t9jn46"
+score -= 1
+```
+
+### Explanation:
+
+* Reduces score.
+
+---
+
+# ---------------- FINAL DECISION ----------------
+
+# Print Final Score
+
+```python id="w9jn47"
+print(f"\nFinal Score: {score}")
+```
+
+### Explanation:
+
+* Displays total calculated score.
+
+---
+
+# BUY Decision
+
+```python id="z9jn48"
+if score >= 3:
+```
+
+### Explanation:
+
+* Strong positive market.
+
+---
+
+```python id="2ajn49"
+print("Decision: BUY (Strong Positive Signal)")
+```
+
+### Explanation:
+
+* Suggests buying stocks.
+
+---
+
+# HOLD Decision
+
+```python id="5ajn50"
+elif score >= 1:
+```
+
+### Explanation:
+
+* Moderate market condition.
+
+---
+
+```python id="8ajn51"
+print("Decision: HOLD (Moderate Market)")
+```
+
+### Explanation:
+
+* Suggests holding current stocks.
+
+---
+
+# SELL Decision
+
+```python id="bajn52"
+else:
+```
+
+### Explanation:
+
+* Negative market condition.
+
+---
+
+```python id="eajn53"
+print("Decision: SELL (Negative Market)")
+```
+
+### Explanation:
+
+* Suggests selling stocks.
+
+---
+
+# Empty Line
+
+```python id="hajn54"
+print()
+```
+
+### Explanation:
+
+* Prints blank line for formatting.
+
+---
+
+# Program Execution
+
+```python id="kajn55"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Checks file executed directly.
+
+---
+
+```python id="najn56"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is an Expert System?
+
+An AI-based system that uses rules and knowledge base for decision making.
+
+---
+
+## What is Knowledge Base?
+
+Knowledge base stores rules and expert knowledge.
+
+---
+
+## What is Inference Engine?
+
+Inference engine applies rules to generate decisions.
+
+---
+
+## What are the possible outputs?
+
+1. BUY
+2. HOLD
+3. SELL
+
+---
+
+## Why score variable is used?
+
+To evaluate overall market condition.
+
+---
+
+# Time Complexity
+
+This program uses fixed conditions:
+
+[
+O(1)
+]
+
+O(1)

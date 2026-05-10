@@ -1,0 +1,747 @@
+# N-Queen Problem using Backtracking and Branch & Bound — Line by Line Explanation
+
+# Aim of Program
+
+This program solves the **N-Queen Problem** using:
+
+1. **Backtracking**
+2. **Branch and Bound**
+
+It also prints:
+
+* All possible solutions
+* Total number of solutions
+
+---
+
+# What is N-Queen Problem?
+
+Place `N` queens on an `N × N` chessboard such that:
+
+* No two queens attack each other.
+
+Queens should not be in:
+
+* Same row
+* Same column
+* Same diagonal
+
+---
+
+# 1. Global Counter Variable
+
+```python id="b1jlxe"
+backtracking_count = 0
+```
+
+### Explanation:
+
+* Counts total solutions found using Backtracking.
+
+---
+
+# ---------------- BACKTRACKING METHOD ----------------
+
+# 2. Safety Checking Function
+
+```python id="e1jlxf"
+def isSafe_Backtracking(board, row, col, n):
+```
+
+### Explanation:
+
+* Checks whether queen can be safely placed.
+
+Parameters:
+
+* `board` → chessboard
+* `row` → current row
+* `col` → current column
+* `n` → size of board
+
+---
+
+# Check Same Column
+
+```python id="h1jlxg"
+for i in range(row):
+```
+
+### Explanation:
+
+* Checks all rows above current row.
+
+---
+
+```python id="k1jlxh"
+if board[i][col] == 1:
+```
+
+### Explanation:
+
+* If queen exists in same column.
+
+---
+
+```python id="n1jlxi"
+return False
+```
+
+### Explanation:
+
+* Position unsafe.
+
+---
+
+# Check Upper Left Diagonal
+
+```python id="q1jlxj"
+i = row
+j = col
+```
+
+### Explanation:
+
+* Starts from current position.
+
+---
+
+```python id="t1jlxk"
+while i >= 0 and j >= 0:
+```
+
+### Explanation:
+
+* Traverses upper-left diagonal.
+
+---
+
+```python id="w1jlxl"
+if board[i][j] == 1:
+```
+
+### Explanation:
+
+* Queen found in diagonal.
+
+---
+
+```python id="z1jlxm"
+i -= 1
+j -= 1
+```
+
+### Explanation:
+
+* Moves diagonally upward-left.
+
+---
+
+# Check Upper Right Diagonal
+
+```python id="21jlxn"
+i = row
+j = col
+```
+
+### Explanation:
+
+* Resets current position.
+
+---
+
+```python id="51jlxo"
+while i >= 0 and j < n:
+```
+
+### Explanation:
+
+* Traverses upper-right diagonal.
+
+---
+
+```python id="81jlxp"
+i -= 1
+j += 1
+```
+
+### Explanation:
+
+* Moves diagonally upward-right.
+
+---
+
+```python id="b1jlxq"
+return True
+```
+
+### Explanation:
+
+* Position safe for placing queen.
+
+---
+
+# 3. Backtracking Solver Function
+
+```python id="e1jlxr"
+def solve_Backtracking(board, row, n):
+```
+
+### Explanation:
+
+* Solves N-Queen using Backtracking.
+
+---
+
+```python id="h1jlxs"
+global backtracking_count
+```
+
+### Explanation:
+
+* Accesses global solution counter.
+
+---
+
+# Base Condition
+
+```python id="k1jlxt"
+if row == n:
+```
+
+### Explanation:
+
+* All queens placed successfully.
+
+---
+
+```python id="n1jlxu"
+backtracking_count += 1
+```
+
+### Explanation:
+
+* Increases solution count.
+
+---
+
+```python id="q1jlxv"
+print(f"\nBacktracking Solution {backtracking_count}:\n")
+```
+
+### Explanation:
+
+* Prints solution number.
+
+---
+
+# Print Board
+
+```python id="t1jlxw"
+for i in range(n):
+```
+
+### Explanation:
+
+* Traverses rows.
+
+---
+
+```python id="w1jlxx"
+for j in range(n):
+```
+
+### Explanation:
+
+* Traverses columns.
+
+---
+
+```python id="z1jlxy"
+print(board[i][j], end=" ")
+```
+
+### Explanation:
+
+* Prints board values.
+
+Where:
+
+* `1` → Queen
+* `0` → Empty space
+
+---
+
+```python id="22jlxz"
+return
+```
+
+### Explanation:
+
+* Returns after printing solution.
+
+---
+
+# Try Every Column
+
+```python id="52jlya"
+for col in range(n):
+```
+
+### Explanation:
+
+* Tries placing queen in every column.
+
+---
+
+```python id="82jlyb"
+if isSafe_Backtracking(board, row, col, n):
+```
+
+### Explanation:
+
+* Checks safe placement.
+
+---
+
+# Place Queen
+
+```python id="b2jlyc"
+board[row][col] = 1
+```
+
+### Explanation:
+
+* Places queen on board.
+
+---
+
+# Recursive Call
+
+```python id="e2jlyd"
+solve_Backtracking(board, row + 1, n)
+```
+
+### Explanation:
+
+* Solves next row recursively.
+
+---
+
+# Backtracking Step
+
+```python id="h2jlye"
+board[row][col] = 0
+```
+
+### Explanation:
+
+* Removes queen.
+* This is called **Backtracking**.
+
+### Examiner Explanation:
+
+“If current path fails, algorithm removes queen and tries another position.”
+
+---
+
+# ---------------- BRANCH AND BOUND METHOD ----------------
+
+# Counter Variable
+
+```python id="k2jlyf"
+branch_bound_count = 0
+```
+
+### Explanation:
+
+* Counts Branch and Bound solutions.
+
+---
+
+# Branch and Bound Function
+
+```python id="n2jlyg"
+def solve_BranchBound(board, row, n, columns, diag1, diag2):
+```
+
+### Explanation:
+
+* Solves N-Queen using Branch and Bound.
+
+Additional arrays:
+
+* `columns` → occupied columns
+* `diag1` → left diagonals
+* `diag2` → right diagonals
+
+---
+
+```python id="q2jlyh"
+global branch_bound_count
+```
+
+### Explanation:
+
+* Accesses global counter.
+
+---
+
+# Base Condition
+
+```python id="t2jlyi"
+if row == n:
+```
+
+### Explanation:
+
+* All queens successfully placed.
+
+---
+
+```python id="w2jlyj"
+branch_bound_count += 1
+```
+
+### Explanation:
+
+* Increases solution count.
+
+---
+
+```python id="z2jlyk"
+print(f"\nBranch and Bound Solution {branch_bound_count}:\n")
+```
+
+### Explanation:
+
+* Displays solution number.
+
+---
+
+# Bounding Condition
+
+```python id="23jlyl"
+if columns[col] or diag1[row - col + n - 1] or diag2[row + col]:
+```
+
+### Explanation:
+
+* Checks whether:
+
+  * column occupied
+  * left diagonal occupied
+  * right diagonal occupied
+
+If true:
+
+* Skip this position.
+
+---
+
+# Diagonal Formula
+
+Left diagonal:
+
+[
+row-col+n-1
+]
+
+Right diagonal:
+
+[
+row+col
+]
+
+row-col+n-1
+
+row+col
+
+---
+
+```python id="53jlym"
+continue
+```
+
+### Explanation:
+
+* Skips unsafe position.
+
+---
+
+# Place Queen
+
+```python id="83jlyn"
+board[row][col] = 1
+```
+
+### Explanation:
+
+* Places queen.
+
+---
+
+# Mark Column and Diagonals
+
+```python id="b3jlyo"
+columns[col] = True
+```
+
+### Explanation:
+
+* Marks column occupied.
+
+---
+
+```python id="e3jlyp"
+diag1[row - col + n - 1] = True
+```
+
+### Explanation:
+
+* Marks left diagonal occupied.
+
+---
+
+```python id="h3jlyq"
+diag2[row + col] = True
+```
+
+### Explanation:
+
+* Marks right diagonal occupied.
+
+---
+
+# Recursive Call
+
+```python id="k3jlyr"
+solve_BranchBound(board, row + 1, n, columns, diag1, diag2)
+```
+
+### Explanation:
+
+* Solves next row recursively.
+
+---
+
+# Backtracking
+
+```python id="n3jlys"
+board[row][col] = 0
+```
+
+### Explanation:
+
+* Removes queen.
+
+---
+
+```python id="q3jlyt"
+columns[col] = False
+```
+
+### Explanation:
+
+* Unmarks column.
+
+---
+
+```python id="t3jlyu"
+diag1[row - col + n - 1] = False
+```
+
+### Explanation:
+
+* Unmarks left diagonal.
+
+---
+
+```python id="w3jlyv"
+diag2[row + col] = False
+```
+
+### Explanation:
+
+* Unmarks right diagonal.
+
+---
+
+# 4. Main Function
+
+```python id="z3jlyw"
+def main():
+```
+
+### Explanation:
+
+* Driver function.
+
+---
+
+```python id="24jlyx"
+n = int(input("Enter number of Queens: "))
+```
+
+### Explanation:
+
+* Takes number of queens.
+
+---
+
+# Create Board for Backtracking
+
+```python id="54jlyy"
+board1 = [[0 for i in range(n)] for j in range(n)]
+```
+
+### Explanation:
+
+* Creates empty chessboard.
+
+---
+
+```python id="84jlyz"
+solve_Backtracking(board1, 0, n)
+```
+
+### Explanation:
+
+* Calls Backtracking solution.
+
+---
+
+```python id="b4jlza"
+print("\nTotal Solutions using Backtracking =", backtracking_count)
+```
+
+### Explanation:
+
+* Prints total solutions.
+
+---
+
+# Create Board for Branch and Bound
+
+```python id="e4jlzb"
+board2 = [[0 for i in range(n)] for j in range(n)]
+```
+
+### Explanation:
+
+* Creates second empty board.
+
+---
+
+# Arrays for Optimization
+
+```python id="h4jlzc"
+columns = [False] * n
+```
+
+### Explanation:
+
+* Tracks occupied columns.
+
+---
+
+```python id="k4jlzd"
+diag1 = [False] * (2 * n - 1)
+```
+
+### Explanation:
+
+* Tracks left diagonals.
+
+---
+
+```python id="n4jlze"
+diag2 = [False] * (2 * n - 1)
+```
+
+### Explanation:
+
+* Tracks right diagonals.
+
+---
+
+```python id="q4jlzf"
+solve_BranchBound(board2, 0, n, columns, diag1, diag2)
+```
+
+### Explanation:
+
+* Calls Branch and Bound algorithm.
+
+---
+
+```python id="t4jlzg"
+print("\nTotal Solutions using Branch and Bound =", branch_bound_count)
+```
+
+### Explanation:
+
+* Prints total Branch and Bound solutions.
+
+---
+
+# 5. Program Execution
+
+```python id="w4jlzh"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Checks file executed directly.
+
+---
+
+```python id="z4jlzi"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is Backtracking?
+
+Backtracking tries one solution path and returns back if solution fails.
+
+---
+
+## What is Branch and Bound?
+
+Branch and Bound avoids unnecessary searches using bounding conditions.
+
+---
+
+## Which is faster?
+
+Branch and Bound is faster because it prunes invalid states early.
+
+---
+
+## Why arrays are used in Branch and Bound?
+
+To quickly check occupied:
+
+* columns
+* diagonals
+
+---
+
+# Time Complexity
+
+Worst case:
+
+[
+O(N!)
+]
+
+O(N!)

@@ -1,0 +1,763 @@
+# Help Desk Management Expert System — Line by Line Explanation
+
+# Aim of Program
+
+This program creates a simple **Help Desk Expert System** using Python.
+
+The system:
+
+* Takes user input
+* Applies rules from knowledge base
+* Calculates score
+* Gives final decision
+
+---
+
+# What is an Expert System?
+
+An Expert System is an AI program that:
+
+* Makes decisions like a human expert
+* Uses:
+
+  * Knowledge Base
+  * Rules
+  * Inference Engine
+
+Used in:
+
+* Medical diagnosis
+* Help desk systems
+* Banking
+* Troubleshooting
+
+---
+
+# 1. Main Function
+
+```python id="a1jm42"
+def main():
+```
+
+### Explanation:
+
+* Main driver function of program.
+
+---
+
+# Score Variable
+
+```python id="d1jm43"
+score = 0
+```
+
+### Explanation:
+
+* Stores total score.
+* Score increases based on problem severity.
+
+---
+
+# Program Heading
+
+```python id="g1jm44"
+print("=====================================")
+```
+
+### Explanation:
+
+* Prints design line.
+
+---
+
+```python id="j1jm45"
+print("      HELP DESK EXPERT SYSTEM (AI)")
+```
+
+### Explanation:
+
+* Displays program title.
+
+---
+
+# Problem Type Menu
+
+```python id="m1jm46"
+print("\nSelect Problem Type:")
+```
+
+### Explanation:
+
+* Displays problem selection menu.
+
+---
+
+```python id="p1jm47"
+print("1. Internet Issue")
+```
+
+### Explanation:
+
+* Option for internet problems.
+
+---
+
+```python id="s1jm48"
+print("2. Computer Slow")
+```
+
+### Explanation:
+
+* Option for slow computer.
+
+---
+
+```python id="v1jm49"
+print("3. Printer Issue")
+```
+
+### Explanation:
+
+* Option for printer problems.
+
+---
+
+```python id="y1jm50"
+print("4. Software Not Working")
+```
+
+### Explanation:
+
+* Option for software issues.
+
+---
+
+```python id="22jm51"
+print("5. Keyboard Not Working")
+```
+
+### Explanation:
+
+* Option for keyboard issues.
+
+---
+
+# Take Problem Input
+
+```python id="52jm52"
+problem = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes problem choice from user.
+
+---
+
+# Priority Level Menu
+
+```python id="82jm53"
+print("\nSelect Priority Level:")
+```
+
+### Explanation:
+
+* Displays priority options.
+
+---
+
+```python id="b2jm54"
+print("1. Low")
+```
+
+### Explanation:
+
+* Low priority issue.
+
+---
+
+```python id="e2jm55"
+print("2. Medium")
+```
+
+### Explanation:
+
+* Medium priority issue.
+
+---
+
+```python id="h2jm56"
+print("3. High")
+```
+
+### Explanation:
+
+* High priority issue.
+
+---
+
+# Take Priority Input
+
+```python id="k2jm57"
+priority = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes priority from user.
+
+---
+
+# System Status Menu
+
+```python id="n2jm58"
+print("\nSystem Status:")
+```
+
+### Explanation:
+
+* Displays system condition options.
+
+---
+
+```python id="q2jm59"
+print("1. Working")
+```
+
+### Explanation:
+
+* System working properly.
+
+---
+
+```python id="t2jm60"
+print("2. Partially Working")
+```
+
+### Explanation:
+
+* System partially functioning.
+
+---
+
+```python id="w2jm61"
+print("3. Not Working")
+```
+
+### Explanation:
+
+* System completely failed.
+
+---
+
+# Take Status Input
+
+```python id="z2jm62"
+status = int(input("Enter choice: "))
+```
+
+### Explanation:
+
+* Takes system status input.
+
+---
+
+# Analysis Message
+
+```python id="23jm63"
+print("\nAnalyzing Problem...\n")
+```
+
+### Explanation:
+
+* Displays analysis message.
+
+---
+
+# ---------------- KNOWLEDGE BASE RULES ----------------
+
+# Problem Type Rules
+
+```python id="53jm64"
+if problem == 1:
+```
+
+### Explanation:
+
+* Checks Internet Issue selected.
+
+---
+
+```python id="83jm65"
+print("Rule Applied: Internet Issue")
+```
+
+### Explanation:
+
+* Displays applied rule.
+
+---
+
+```python id="b3jm66"
+print("Suggestion: Restart Router and Check Network Cable")
+```
+
+### Explanation:
+
+* Gives troubleshooting suggestion.
+
+---
+
+```python id="e3jm67"
+score += 2
+```
+
+### Explanation:
+
+* Adds 2 marks to score.
+
+---
+
+# Computer Slow Rule
+
+```python id="h3jm68"
+elif problem == 2:
+```
+
+### Explanation:
+
+* Checks slow computer problem.
+
+---
+
+```python id="k3jm69"
+print("Suggestion: Clear Temporary Files and Restart System")
+```
+
+### Explanation:
+
+* Suggestion for improving speed.
+
+---
+
+```python id="n3jm70"
+score += 1
+```
+
+### Explanation:
+
+* Adds 1 to score.
+
+---
+
+# Printer Rule
+
+```python id="q3jm71"
+elif problem == 3:
+```
+
+### Explanation:
+
+* Checks printer issue.
+
+---
+
+```python id="t3jm72"
+print("Suggestion: Check Printer Connection and Paper")
+```
+
+### Explanation:
+
+* Printer troubleshooting advice.
+
+---
+
+# Software Rule
+
+```python id="w3jm73"
+elif problem == 4:
+```
+
+### Explanation:
+
+* Checks software issue.
+
+---
+
+```python id="z3jm74"
+print("Suggestion: Reinstall or Update Software")
+```
+
+### Explanation:
+
+* Suggests updating software.
+
+---
+
+```python id="24jm75"
+score += 2
+```
+
+### Explanation:
+
+* Adds 2 score points.
+
+---
+
+# Keyboard Rule
+
+```python id="54jm76"
+elif problem == 5:
+```
+
+### Explanation:
+
+* Checks keyboard issue.
+
+---
+
+```python id="84jm77"
+print("Suggestion: Check Keyboard Connection or Replace Battery")
+```
+
+### Explanation:
+
+* Keyboard troubleshooting suggestion.
+
+---
+
+# Invalid Input
+
+```python id="b4jm78"
+else:
+```
+
+### Explanation:
+
+* Executes when invalid choice entered.
+
+---
+
+```python id="e4jm79"
+print("Invalid Problem Choice")
+```
+
+### Explanation:
+
+* Displays error message.
+
+---
+
+# ---------------- PRIORITY RULES ----------------
+
+# High Priority
+
+```python id="h4jm80"
+if priority == 3:
+```
+
+### Explanation:
+
+* Checks high priority.
+
+---
+
+```python id="k4jm81"
+print("Rule Applied: High Priority")
+```
+
+### Explanation:
+
+* Displays applied rule.
+
+---
+
+```python id="n4jm82"
+score += 2
+```
+
+### Explanation:
+
+* Adds 2 score points.
+
+---
+
+# Medium Priority
+
+```python id="q4jm83"
+elif priority == 2:
+```
+
+### Explanation:
+
+* Checks medium priority.
+
+---
+
+```python id="t4jm84"
+score += 1
+```
+
+### Explanation:
+
+* Adds 1 score point.
+
+---
+
+# Low Priority
+
+```python id="w4jm85"
+else:
+```
+
+### Explanation:
+
+* Executes for low priority.
+
+---
+
+```python id="z4jm86"
+print("Rule Applied: Low Priority")
+```
+
+### Explanation:
+
+* Displays low priority rule.
+
+---
+
+# ---------------- SYSTEM STATUS RULES ----------------
+
+# Not Working
+
+```python id="25jm87"
+if status == 3:
+```
+
+### Explanation:
+
+* Checks system failure.
+
+---
+
+```python id="55jm88"
+print("Rule Applied: System Not Working")
+```
+
+### Explanation:
+
+* Displays applied rule.
+
+---
+
+```python id="85jm89"
+score += 2
+```
+
+### Explanation:
+
+* Adds 2 score points.
+
+---
+
+# Partially Working
+
+```python id="b5jm90"
+elif status == 2:
+```
+
+### Explanation:
+
+* Checks partially working system.
+
+---
+
+```python id="e5jm91"
+score += 1
+```
+
+### Explanation:
+
+* Adds 1 score point.
+
+---
+
+# Working Condition
+
+```python id="h5jm92"
+else:
+```
+
+### Explanation:
+
+* Executes when system working properly.
+
+---
+
+```python id="k5jm93"
+print("Rule Applied: System Working")
+```
+
+### Explanation:
+
+* Displays rule message.
+
+---
+
+# ---------------- FINAL DECISION ----------------
+
+# Print Final Score
+
+```python id="n5jm94"
+print("\nFinal Score:", score)
+```
+
+### Explanation:
+
+* Displays total calculated score.
+
+---
+
+# Immediate Support Decision
+
+```python id="q5jm95"
+if score >= 5:
+```
+
+### Explanation:
+
+* Checks severe problem condition.
+
+---
+
+```python id="t5jm96"
+print("Decision: Immediate Technical Support Required")
+```
+
+### Explanation:
+
+* High severity issue.
+
+---
+
+# Medium Severity Decision
+
+```python id="w5jm97"
+elif score >= 3:
+```
+
+### Explanation:
+
+* Checks medium severity issue.
+
+---
+
+```python id="z5jm98"
+print("Decision: Issue Can Be Resolved Soon")
+```
+
+### Explanation:
+
+* Moderate issue.
+
+---
+
+# Minor Issue Decision
+
+```python id="26jm99"
+else:
+```
+
+### Explanation:
+
+* Low severity problem.
+
+---
+
+```python id="56jn00"
+print("Decision: Minor Issue - Basic Troubleshooting Enough")
+```
+
+### Explanation:
+
+* Minor issue can be solved easily.
+
+---
+
+# Thank You Message
+
+```python id="86jn01"
+print("\nThank You for Using Help Desk Expert System")
+```
+
+### Explanation:
+
+* Displays closing message.
+
+---
+
+# Program Execution
+
+```python id="b6jn02"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Checks whether file is executed directly.
+
+---
+
+```python id="e6jn03"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is an Expert System?
+
+An Expert System is an AI application that makes decisions using rules and knowledge base.
+
+---
+
+## What are the components of Expert System?
+
+1. Knowledge Base
+2. Inference Engine
+3. User Interface
+
+---
+
+## What is Knowledge Base?
+
+Knowledge Base stores rules and facts used for decision making.
+
+---
+
+## What is Inference Engine?
+
+Inference engine applies rules and gives final decision.
+
+---
+
+## What is the role of score in this program?
+
+Score measures problem severity and helps generate final decision.
+
+---
+
+# Time Complexity
+
+The program uses fixed conditions:
+
+[
+O(1)
+]
+
+O(1)

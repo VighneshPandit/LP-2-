@@ -1,0 +1,758 @@
+# Selection Sort and Dijkstra Algorithm — Line by Line Explanation
+
+# Aim of Program
+
+This program implements:
+
+1. **Selection Sort**
+2. **Dijkstra’s Algorithm**
+
+using a **menu driven program**.
+
+---
+
+# What is Selection Sort?
+
+Selection Sort is a sorting technique that:
+
+* Finds minimum element
+* Places it at correct position
+* Repeats for remaining array
+
+It works using:
+
+* Selection
+* Swapping
+
+---
+
+# What is Dijkstra Algorithm?
+
+Dijkstra algorithm finds:
+
+* Shortest distance
+* From source vertex
+* To all other vertices
+
+Used in:
+
+* GPS
+* Maps
+* Network routing
+
+---
+
+# 1. Import Module
+
+```python id="x1jlwx"
+import heapq
+```
+
+### Explanation:
+
+* `heapq` module is used for priority queue.
+* Needed in Dijkstra algorithm.
+
+---
+
+# ---------------- SELECTION SORT ----------------
+
+# 2. Selection Sort Function
+
+```python id="4jlwy2"
+def selection_sort(arr):
+```
+
+### Explanation:
+
+* Function for sorting array using Selection Sort.
+
+Parameter:
+
+* `arr` → list of elements
+
+---
+
+```python id="7jlwy3"
+n = len(arr)
+```
+
+### Explanation:
+
+* Finds size of array.
+
+---
+
+# Outer Loop
+
+```python id="ajlwy4"
+for i in range(n):
+```
+
+### Explanation:
+
+* Controls number of passes.
+
+Each pass places one element at correct position.
+
+---
+
+# Assume Minimum Element
+
+```python id="djlwy5"
+min_index = i
+```
+
+### Explanation:
+
+* Assumes current element is minimum.
+
+---
+
+# Find Actual Minimum
+
+```python id="gjlwy6"
+for j in range(i + 1, n):
+```
+
+### Explanation:
+
+* Searches remaining unsorted array.
+
+---
+
+```python id="jjlwy7"
+if arr[j] < arr[min_index]:
+```
+
+### Explanation:
+
+* Checks smaller element found.
+
+---
+
+```python id="mjlwy8"
+min_index = j
+```
+
+### Explanation:
+
+* Updates minimum index.
+
+---
+
+# Swap Elements
+
+```python id="pjlwy9"
+arr[i], arr[min_index] = arr[min_index], arr[i]
+```
+
+### Explanation:
+
+* Swaps current element with minimum element.
+
+Example:
+
+Before:
+
+```python id="sjlwz0"
+[5, 2]
+```
+
+After:
+
+```python id="vjlwz1"
+[2, 5]
+```
+
+---
+
+# Print Each Pass
+
+```python id="yjlwz2"
+print(f"Pass {i + 1}: {arr}")
+```
+
+### Explanation:
+
+* Displays array after every pass.
+
+---
+
+```python id="2jlwz3"
+return arr
+```
+
+### Explanation:
+
+* Returns sorted array.
+
+---
+
+# ---------------- DIJKSTRA ALGORITHM ----------------
+
+# 3. Dijkstra Function
+
+```python id="5jlwz4"
+def dijkstra(graph, start, n):
+```
+
+### Explanation:
+
+* Finds shortest path from source vertex.
+
+Parameters:
+
+* `graph` → adjacency list
+* `start` → source node
+* `n` → number of vertices
+
+---
+
+# Distance Array
+
+```python id="8jlwz5"
+dist = [float('inf')] * n
+```
+
+### Explanation:
+
+* Creates distance array.
+* Initially all distances are infinity.
+
+---
+
+```python id="bjlwz6"
+dist[start] = 0
+```
+
+### Explanation:
+
+* Distance of source vertex is 0.
+
+---
+
+# Priority Queue
+
+```python id="ejlwz7"
+pq = []
+```
+
+### Explanation:
+
+* Empty priority queue created.
+
+---
+
+```python id="hjlwz8"
+heapq.heappush(pq, (0, start))
+```
+
+### Explanation:
+
+* Inserts source node into queue.
+
+Format:
+
+```python id="kjlwz9"
+(distance, vertex)
+```
+
+---
+
+# Main Loop
+
+```python id="njlxa0"
+while pq:
+```
+
+### Explanation:
+
+* Runs until queue becomes empty.
+
+---
+
+```python id="qjlxa1"
+current_dist, u = heapq.heappop(pq)
+```
+
+### Explanation:
+
+* Removes minimum distance node.
+
+Example:
+
+```python id="tjlxa2"
+(2, 1)
+```
+
+means:
+
+* Distance = 2
+* Vertex = 1
+
+---
+
+# Traverse Neighbors
+
+```python id="wjlxa3"
+for v, weight in graph[u]:
+```
+
+### Explanation:
+
+* Visits all adjacent vertices.
+
+Where:
+
+* `v` = neighbor node
+* `weight` = edge weight
+
+---
+
+# Relaxation Condition
+
+```python id="zjlxa4"
+if dist[v] > current_dist + weight:
+```
+
+### Explanation:
+
+* Checks if shorter path exists.
+
+Formula:
+
+[
+New\ Distance = Current\ Distance + Weight
+]
+
+New\ Distance=Current\ Distance+Weight
+
+---
+
+# Update Distance
+
+```python id="3jlxa5"
+dist[v] = current_dist + weight
+```
+
+### Explanation:
+
+* Updates shortest distance.
+
+---
+
+```python id="6jlxa6"
+heapq.heappush(pq, (dist[v], v))
+```
+
+### Explanation:
+
+* Pushes updated vertex into queue.
+
+---
+
+# Print Distances
+
+```python id="9jlxa7"
+print("\nShortest Distances from Source Vertex:")
+```
+
+### Explanation:
+
+* Displays final shortest distances.
+
+---
+
+```python id="cjlxa8"
+for i in range(n):
+```
+
+### Explanation:
+
+* Traverses all vertices.
+
+---
+
+```python id="fjlxa9"
+print(f"Vertex {i} -> Distance {dist[i]}")
+```
+
+### Explanation:
+
+* Prints shortest distance of each vertex.
+
+---
+
+# ---------------- MAIN MENU PROGRAM ----------------
+
+# Main Function
+
+```python id="ijlxb0"
+def main():
+```
+
+### Explanation:
+
+* Driver function of program.
+
+---
+
+```python id="ljlxb1"
+while True:
+```
+
+### Explanation:
+
+* Infinite loop for menu driven execution.
+
+---
+
+# Display Menu
+
+```python id="ojlxb2"
+print("\n===== MENU =====")
+```
+
+### Explanation:
+
+* Displays menu options.
+
+---
+
+```python id="rjlxb3"
+choice = int(input("Enter your choice: "))
+```
+
+### Explanation:
+
+* Takes user choice.
+
+---
+
+# -------- Selection Sort Option --------
+
+```python id="ujlxb4"
+if choice == 1:
+```
+
+### Explanation:
+
+* Executes Selection Sort.
+
+---
+
+```python id="xjlxb5"
+n = int(input("Enter number of elements: "))
+```
+
+### Explanation:
+
+* Takes size of array.
+
+---
+
+```python id="0jlxb6"
+arr = []
+```
+
+### Explanation:
+
+* Empty array created.
+
+---
+
+```python id="3jlxb7"
+for i in range(n):
+```
+
+### Explanation:
+
+* Loop for taking array input.
+
+---
+
+```python id="6jlxb8"
+arr.append(int(input()))
+```
+
+### Explanation:
+
+* Adds element into array.
+
+---
+
+```python id="9jlxb9"
+print("\nOriginal Array:")
+```
+
+### Explanation:
+
+* Displays unsorted array.
+
+---
+
+```python id="cjlxc0"
+selection_sort(arr)
+```
+
+### Explanation:
+
+* Calls selection sort function.
+
+---
+
+```python id="fjlxc1"
+print("\nSorted Array:")
+```
+
+### Explanation:
+
+* Displays sorted array.
+
+---
+
+# -------- Dijkstra Algorithm Option --------
+
+```python id="ijlxc2"
+elif choice == 2:
+```
+
+### Explanation:
+
+* Executes Dijkstra algorithm.
+
+---
+
+```python id="ljlxc3"
+n = int(input("Enter number of vertices: "))
+```
+
+### Explanation:
+
+* Takes number of vertices.
+
+---
+
+```python id="ojlxc4"
+e = int(input("Enter number of edges: "))
+```
+
+### Explanation:
+
+* Takes number of edges.
+
+---
+
+# Create Graph
+
+```python id="rjlxc5"
+graph = {i: [] for i in range(n)}
+```
+
+### Explanation:
+
+* Creates adjacency list.
+
+Example:
+
+```python id="ujlxc6"
+{
+0: [],
+1: [],
+2: []
+}
+```
+
+---
+
+```python id="xjlxc7"
+for i in range(e):
+```
+
+### Explanation:
+
+* Loop for edge input.
+
+---
+
+```python id="0jlxc8"
+u, v, w = map(int, input().split())
+```
+
+### Explanation:
+
+* Takes:
+
+  * source vertex
+  * destination vertex
+  * weight
+
+---
+
+# Add Edges
+
+```python id="3jlxc9"
+graph[u].append((v, w))
+```
+
+### Explanation:
+
+* Adds edge from `u` to `v`.
+
+---
+
+```python id="6jlxd0"
+graph[v].append((u, w))
+```
+
+### Explanation:
+
+* Adds reverse edge.
+* Makes graph undirected.
+
+---
+
+```python id="9jlxd1"
+start = int(input("Enter source vertex: "))
+```
+
+### Explanation:
+
+* Takes source node.
+
+---
+
+```python id="cjlxd2"
+dijkstra(graph, start, n)
+```
+
+### Explanation:
+
+* Calls Dijkstra function.
+
+---
+
+# -------- Exit Option --------
+
+```python id="fjlxd3"
+elif choice == 3:
+```
+
+### Explanation:
+
+* Exit option.
+
+---
+
+```python id="ijlxd4"
+print("Exiting Program...")
+```
+
+### Explanation:
+
+* Displays exit message.
+
+---
+
+```python id="ljlxd5"
+break
+```
+
+### Explanation:
+
+* Stops loop and exits program.
+
+---
+
+# Invalid Choice
+
+```python id="ojlxd6"
+else:
+```
+
+### Explanation:
+
+* Executes when wrong choice entered.
+
+---
+
+```python id="rjlxd7"
+print("Invalid Choice! Try Again.")
+```
+
+### Explanation:
+
+* Displays error message.
+
+---
+
+# ---------------- RUN PROGRAM ----------------
+
+```python id="ujlxd8"
+if __name__ == "__main__":
+```
+
+### Explanation:
+
+* Checks file is executed directly.
+
+---
+
+```python id="xjlxd9"
+main()
+```
+
+### Explanation:
+
+* Starts program execution.
+
+---
+
+# Important Viva Questions
+
+## What is Selection Sort?
+
+Selection Sort repeatedly selects minimum element and places it at correct position.
+
+---
+
+## Why is it called Selection Sort?
+
+Because it selects minimum element in every pass.
+
+---
+
+## What is Dijkstra Algorithm?
+
+It finds shortest path from one source vertex to all vertices.
+
+---
+
+## What data structure is used in Dijkstra?
+
+Priority Queue using Heap.
+
+---
+
+# Time Complexity
+
+## Selection Sort
+
+[
+O(n^2)
+]
+
+O(n^2)
+
+---
+
+## Dijkstra Algorithm
+
+Using priority queue:
+
+[
+O((V+E)\log V)
+]
+
+O((V+E)\log V)
